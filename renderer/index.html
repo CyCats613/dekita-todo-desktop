@@ -1,0 +1,1972 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>できた！</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #191814;
+      --muted: #77716a;
+      --hair: rgba(25, 24, 20, .1);
+      --milk: rgba(255, 254, 249, .82);
+      --green: #8c9f5a;
+      --green-soft: rgba(140, 159, 90, .12);
+      --season-wash: #ece2d0;
+      --season-paper: #fffef8;
+      --season-glow: rgba(140, 159, 90, .12);
+      --season-glow-soft: rgba(140, 159, 90, .08);
+      --phone-end: #f8f3e9;
+      --leaf-strong: rgba(85, 112, 55, .42);
+      --leaf-mid: rgba(85, 112, 55, .36);
+      --leaf-soft: rgba(85, 112, 55, .28);
+      --leaf-line: rgba(85, 112, 55, .25);
+      --leaf-shadow: rgba(48, 65, 33, .08);
+      --leaf-opacity-main: .34;
+      --leaf-opacity-side: .25;
+      --shadow: 0 24px 70px rgba(49, 40, 28, .13);
+      --paper-line: rgba(83, 96, 51, .08);
+      --paper-fiber: rgba(48, 38, 22, .006);
+      --paper-speck: rgba(80, 64, 35, .026);
+      font-family: "Yu Gothic", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Avenir Next", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 4%, rgba(255, 255, 255, .5), transparent 32%),
+        radial-gradient(circle at 14% 12%, var(--season-glow), transparent 25%),
+        radial-gradient(circle at 86% 8%, var(--season-glow-soft), transparent 24%),
+        linear-gradient(140deg, #fbfaf6 0%, var(--season-wash) 100%);
+      letter-spacing: 0;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus { outline: none; }
+    button:focus-visible {
+      box-shadow: 0 0 0 3px rgba(140, 159, 90, .18);
+    }
+
+    .phone {
+      position: relative;
+      width: min(100vw, 480px);
+      height: 100dvh;
+      min-height: 640px;
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 48% 4%, rgba(255, 255, 255, .62), transparent 34%),
+        radial-gradient(circle at 18% 13%, var(--season-glow-soft), transparent 22%),
+        radial-gradient(circle at 86% 15%, var(--season-glow-soft), transparent 24%),
+        radial-gradient(circle at 36% 74%, var(--paper-speck) 0 1px, transparent 1.2px),
+        repeating-linear-gradient(90deg, var(--paper-fiber) 0 1px, transparent 1px 18px),
+        repeating-linear-gradient(0deg, rgba(25, 24, 20, .006) 0 1px, transparent 1px 12px),
+        linear-gradient(180deg, var(--season-paper) 0%, var(--phone-end) 100%);
+      box-shadow: var(--shadow);
+    }
+    .phone::before, .phone::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      display: none;
+      width: 260px;
+      height: 230px;
+      pointer-events: none;
+      opacity: var(--leaf-opacity-main);
+      filter: blur(.65px);
+      background:
+        radial-gradient(ellipse 18px 38px at 72% 20%, var(--leaf-strong) 0 54%, transparent 58%),
+        radial-gradient(ellipse 15px 33px at 59% 29%, var(--leaf-mid) 0 55%, transparent 59%),
+        radial-gradient(ellipse 17px 36px at 45% 39%, var(--leaf-strong) 0 53%, transparent 58%),
+        radial-gradient(ellipse 14px 30px at 33% 51%, var(--leaf-soft) 0 54%, transparent 59%),
+        radial-gradient(ellipse 13px 27px at 24% 64%, var(--leaf-soft) 0 52%, transparent 58%),
+        linear-gradient(139deg, transparent 0 45%, var(--leaf-line) 46% 48%, transparent 49%),
+        linear-gradient(116deg, transparent 0 58%, var(--leaf-line) 59% 60%, transparent 61%);
+    }
+    .phone::before { top: -64px; right: -88px; transform: rotate(-12deg); }
+    .phone::after {
+      top: 92px;
+      left: -118px;
+      width: 190px;
+      height: 190px;
+      opacity: calc(var(--leaf-opacity-side) * .82);
+      transform: rotate(18deg);
+      background:
+        radial-gradient(ellipse 15px 31px at 66% 20%, var(--leaf-mid) 0 54%, transparent 59%),
+        radial-gradient(ellipse 13px 26px at 51% 39%, var(--leaf-soft) 0 53%, transparent 58%),
+        radial-gradient(ellipse 12px 25px at 37% 58%, var(--leaf-soft) 0 52%, transparent 58%),
+        linear-gradient(138deg, transparent 0 47%, var(--leaf-line) 48% 49%, transparent 50%);
+    }
+    html[data-scene="summer"] .phone::before {
+      top: -42px;
+      left: -76px;
+      right: auto;
+      width: 310px;
+      height: 220px;
+      transform: rotate(-7deg);
+      background:
+        radial-gradient(ellipse 92px 24px at 32% 25%, transparent 41%, var(--leaf-line) 43% 45%, transparent 47%),
+        radial-gradient(ellipse 128px 30px at 50% 43%, transparent 42%, var(--leaf-mid) 44% 46%, transparent 48%),
+        radial-gradient(ellipse 82px 20px at 68% 62%, transparent 41%, var(--leaf-soft) 43% 45%, transparent 47%),
+        linear-gradient(101deg, transparent 0 62%, var(--leaf-line) 63% 64%, transparent 65%);
+    }
+    html[data-scene="summer"] .phone::after {
+      top: 16px;
+      right: -92px;
+      left: auto;
+      width: 190px;
+      height: 260px;
+      transform: rotate(7deg);
+      background:
+        radial-gradient(ellipse 13px 43px at 38% 24%, var(--leaf-strong) 0 51%, transparent 55%),
+        radial-gradient(ellipse 11px 36px at 52% 44%, var(--leaf-mid) 0 50%, transparent 55%),
+        radial-gradient(ellipse 9px 30px at 66% 61%, var(--leaf-soft) 0 50%, transparent 55%),
+        linear-gradient(83deg, transparent 0 41%, var(--leaf-line) 42% 43%, transparent 44%);
+    }
+    html[data-scene="autumn"] .phone::before {
+      top: -28px;
+      left: -70px;
+      right: auto;
+      width: 270px;
+      height: 230px;
+      transform: rotate(-16deg);
+      background:
+        radial-gradient(circle at 38% 24%, var(--leaf-strong) 0 7px, transparent 8px),
+        radial-gradient(circle at 48% 33%, var(--leaf-mid) 0 6px, transparent 7px),
+        radial-gradient(circle at 59% 27%, var(--leaf-strong) 0 5px, transparent 6px),
+        radial-gradient(circle at 71% 42%, var(--leaf-mid) 0 6px, transparent 7px),
+        radial-gradient(ellipse 20px 30px at 31% 52%, var(--leaf-soft) 0 47%, transparent 54%),
+        radial-gradient(ellipse 18px 28px at 59% 62%, var(--leaf-mid) 0 46%, transparent 54%),
+        linear-gradient(123deg, transparent 0 34%, var(--leaf-line) 35% 37%, transparent 38%),
+        linear-gradient(103deg, transparent 0 54%, var(--leaf-line) 55% 56%, transparent 57%);
+    }
+    html[data-scene="autumn"] .phone::after {
+      top: 74px;
+      right: -104px;
+      left: auto;
+      width: 210px;
+      height: 190px;
+      transform: rotate(24deg);
+      background:
+        radial-gradient(ellipse 19px 31px at 43% 23%, var(--leaf-strong) 0 46%, transparent 54%),
+        radial-gradient(ellipse 16px 27px at 61% 44%, var(--leaf-soft) 0 46%, transparent 54%),
+        linear-gradient(126deg, transparent 0 42%, var(--leaf-line) 43% 45%, transparent 46%);
+    }
+    html[data-scene="winter"] .phone::before {
+      top: -54px;
+      right: -76px;
+      width: 280px;
+      height: 240px;
+      transform: rotate(-10deg);
+      background:
+        radial-gradient(circle at 28% 28%, var(--leaf-soft) 0 3px, transparent 4px),
+        radial-gradient(circle at 47% 19%, var(--leaf-mid) 0 2px, transparent 3px),
+        radial-gradient(circle at 66% 34%, var(--leaf-soft) 0 3px, transparent 4px),
+        linear-gradient(116deg, transparent 0 48%, var(--leaf-line) 49% 51%, transparent 52%),
+        linear-gradient(145deg, transparent 0 59%, var(--leaf-soft) 60% 61%, transparent 62%),
+        linear-gradient(86deg, transparent 0 38%, var(--leaf-soft) 39% 40%, transparent 41%);
+    }
+    html[data-scene="winter"] .phone::after {
+      top: 120px;
+      left: -70px;
+      width: 170px;
+      height: 170px;
+      transform: rotate(11deg);
+      background:
+        radial-gradient(circle at 35% 24%, var(--leaf-mid) 0 2px, transparent 3px),
+        radial-gradient(circle at 54% 47%, var(--leaf-soft) 0 3px, transparent 4px),
+        radial-gradient(circle at 69% 30%, var(--leaf-soft) 0 2px, transparent 3px);
+    }
+    .season-graphics {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      opacity: .7;
+    }
+    html[data-scene="spring"] .season-graphics { background-image: url("assets/season/spring.webp"); }
+    html[data-scene="summer"] .season-graphics { background-image: url("assets/season/summer.webp"); opacity: .62; }
+    html[data-scene="autumn"] .season-graphics { background-image: url("assets/season/autumn.webp"); opacity: .56; }
+    html[data-scene="winter"] .season-graphics { background-image: url("assets/season/winter.webp"); opacity: .58; }
+    .season-art {
+      position: absolute;
+      inset: 0;
+      display: none !important;
+      width: 100%;
+      height: 100%;
+      opacity: .42;
+      filter: blur(.12px);
+    }
+    html[data-scene="spring"] .season-spring,
+    html[data-scene="summer"] .season-summer,
+    html[data-scene="autumn"] .season-autumn,
+    html[data-scene="winter"] .season-winter { display: block; }
+    html[data-scene="summer"] .season-art { opacity: .37; }
+    html[data-scene="autumn"] .season-art { opacity: .4; }
+    html[data-scene="winter"] .season-art { opacity: .33; }
+
+    canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; }
+    .surface {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 12px 78px;
+      pointer-events: none;
+    }
+
+    .view { display: none; height: 100%; min-height: 0; pointer-events: none; }
+    .view.active { display: flex; flex-direction: column; }
+    #viewTasks {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      width: 100%;
+      align-self: stretch;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, .72) 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0, 0, 0, .72) 90%, transparent 100%);
+    }
+    .panel { overflow: auto; padding: 2px 0 96px; pointer-events: auto; scrollbar-width: none; }
+    .panel::-webkit-scrollbar { display: none; }
+    .panel.locked { overflow: hidden; }
+
+    .screen-head {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      padding: 0 12px 8px;
+      pointer-events: none;
+    }
+    .screen-title {
+      color: rgba(25, 24, 20, .9);
+      font-size: 20px;
+      font-weight: 560;
+      letter-spacing: 0;
+      line-height: 1.2;
+    }
+    .screen-subtitle {
+      margin-top: 5px;
+      color: rgba(25, 24, 20, .5);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .month-head {
+      display: grid;
+      grid-template-columns: 28px 1fr 28px;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+    .month-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 620;
+    }
+    .icon-button {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(25, 24, 20, .72);
+      font-size: 20px;
+      line-height: 1;
+      pointer-events: auto;
+    }
+
+    .composer {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 8px 12px 8px 14px;
+      border: 1px solid var(--hair);
+      border-radius: 16px;
+      background: var(--milk);
+      backdrop-filter: blur(22px);
+      pointer-events: auto;
+      transform-origin: top;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .composer.hidden {
+      height: 0; min-height: 0; margin: 0; padding-top: 0; padding-bottom: 0;
+      border-width: 0; opacity: 0; transform: translateY(-8px) scale(.98);
+      overflow: hidden; pointer-events: none;
+    }
+    .composer-dot, .check {
+      width: 22px; height: 22px; padding: 0;
+      border: 1.45px solid rgba(25, 24, 20, .28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .35);
+      transition: border 140ms ease, box-shadow 140ms ease, background 140ms ease;
+    }
+    .composer input {
+      min-width: 0; border: 0; outline: 0; color: var(--ink);
+      background: transparent; font-weight: 560;
+    }
+    #taskInput { width: 100%; font-size: 15px; }
+    .composer input::placeholder { color: rgba(119, 113, 106, .72); }
+    .date-input {
+      grid-column: 2;
+      width: 118px; height: 34px; padding: 0 2px 0 9px;
+      border: 1px solid rgba(25, 24, 20, .08);
+      border-radius: 999px;
+      color: rgba(25, 24, 20, .48);
+      background: rgba(255, 255, 255, .36);
+      font-size: 12px; font-weight: 650; outline: 0;
+    }
+
+    .tasks {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 3px;
+      flex: 1;
+      width: 100%;
+      max-width: 100%;
+      min-height: 0;
+      margin: 12px 0 0;
+      padding: 0 0 122px;
+      list-style: none;
+      overflow: auto;
+      scrollbar-width: none;
+      pointer-events: auto;
+      overscroll-behavior: contain;
+    }
+    .tasks::-webkit-scrollbar { display: none; }
+    .task {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0 10px 0 12px;
+      border-top: 1px solid rgba(25, 24, 20, .06);
+      border-radius: 0;
+      background: rgba(255, 254, 249, .16);
+      backdrop-filter: blur(10px);
+      transform-origin: center;
+      transition: opacity 260ms ease, transform 260ms ease, background 180ms ease;
+    }
+    .task:hover { background: rgba(255, 254, 249, .48); }
+    .task.done { opacity: 0; transform: translateY(8px) scale(.98); }
+    .task.overdue .task-date { color: #a95b4c; }
+    .check:hover, .composer-dot:hover, .add-button:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 0 0 5px var(--green-soft);
+    }
+    .task-text { overflow-wrap: anywhere; font-size: 14px; font-weight: 560; line-height: 1.34; }
+    .task-date {
+      color: rgba(25, 24, 20, .42);
+      font-size: 11px; font-weight: 720; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .group-label {
+      margin: 14px 8px 6px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 680;
+      letter-spacing: .02em;
+    }
+
+    .add-button {
+      position: absolute; right: 18px; bottom: 86px; z-index: 4;
+      width: 48px; height: 48px;
+      border: 1px solid rgba(25, 24, 20, .1);
+      border-radius: 999px;
+      background: rgba(255, 254, 249, .86);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 14px 34px rgba(49, 40, 28, .13);
+      font-size: 26px; line-height: 1; pointer-events: auto;
+    }
+    .section-title {
+      margin: 0 12px 14px;
+      color: rgba(25, 24, 20, .88);
+      font-size: 20px; font-weight: 560; letter-spacing: 0; text-transform: none;
+    }
+    .history-grid { display: grid; gap: 10px; }
+    .history-card, .detail-card, .setting-row {
+      border: 0;
+      border-radius: 0;
+      background: rgba(255, 254, 249, .22);
+      backdrop-filter: blur(10px);
+    }
+    .history-card {
+      min-height: 126px;
+      padding: 14px 12px;
+      text-align: left;
+      border-top: 1px solid rgba(25, 24, 20, .065);
+    }
+    .history-card.all-history-card {
+      min-height: 154px;
+      background: rgba(255, 254, 249, .34);
+      border-top-color: rgba(25, 24, 20, .1);
+    }
+    .history-head, .detail-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+    }
+    .history-month, .detail-month { font-size: 15px; font-weight: 720; }
+    .history-meta, .detail-meta { color: rgba(25, 24, 20, .44); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .all-time-stat {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 12px;
+      margin: 2px 0 14px;
+      padding: 12px 2px 10px;
+      border-top: 1px solid rgba(25, 24, 20, .065);
+      border-bottom: 1px solid rgba(25, 24, 20, .065);
+    }
+    .all-time-stat span {
+      color: rgba(25, 24, 20, .48);
+      font-size: 11px;
+      font-weight: 720;
+    }
+    .all-time-stat strong {
+      display: block;
+      margin-top: 2px;
+      color: inherit;
+      font-size: 34px;
+      font-weight: 760;
+      line-height: .94;
+      font-variant-numeric: tabular-nums;
+    }
+    .all-time-stat .unit {
+      padding-bottom: 4px;
+      font-size: 13px;
+      font-weight: 760;
+    }
+    .mini-strata { display: flex; align-items: flex-end; gap: 4px; height: 54px; overflow: hidden; }
+    .mini-letter {
+      display: inline-grid; place-items: center; width: 17px; height: 17px;
+      border-radius: 5px; font-size: 13px; font-weight: 800;
+      transform: rotate(var(--tilt));
+      font-family: "Yu Gothic", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      text-shadow:
+        1px 0 rgba(255, 253, 244, .72),
+        -1px 0 rgba(255, 253, 244, .72),
+        0 1px rgba(255, 253, 244, .72),
+        0 -1px rgba(255, 253, 244, .72);
+    }
+    .detail-card { padding: 0 0 10px; background: transparent; }
+    .detail-pile {
+      position: relative;
+      height: 190px;
+      margin: 4px -12px 14px;
+      overflow: hidden;
+      border-radius: 0;
+      background:
+        var(--detail-season-image),
+        radial-gradient(circle at 18% 4%, var(--scene-glow-soft, rgba(140, 159, 90, .08)), transparent 28%),
+        radial-gradient(circle at 88% 8%, var(--scene-glow, rgba(140, 159, 90, .12)), transparent 24%),
+        repeating-linear-gradient(90deg, var(--scene-fiber, rgba(48, 38, 22, .014)) 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(180deg, transparent 0 35px, var(--scene-line, rgba(140, 159, 90, .11)) 36px, transparent 37px),
+        linear-gradient(180deg, var(--scene-paper, rgba(255, 254, 249, .86)), var(--scene-end, rgba(248, 243, 233, .9)));
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+      background-size: cover, auto, auto, auto, auto, auto;
+      background-position: center, center, center, center, center, center;
+    }
+    .detail-pile[data-scene="spring"] { --detail-season-image: url("assets/season/spring.webp"); }
+    .detail-pile[data-scene="summer"] { --detail-season-image: url("assets/season/summer.webp"); }
+    .detail-pile[data-scene="autumn"] { --detail-season-image: url("assets/season/autumn.webp"); }
+    .detail-pile[data-scene="winter"] { --detail-season-image: url("assets/season/winter.webp"); }
+    .detail-pile::before {
+      content: "";
+      position: absolute;
+      inset: -40px -30px auto auto;
+      z-index: 0;
+      width: 210px;
+      height: 160px;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(.6px);
+      background:
+        radial-gradient(ellipse 15px 32px at 70% 24%, var(--scene-strong, var(--leaf-strong)) 0 55%, transparent 58%),
+        radial-gradient(ellipse 13px 28px at 54% 38%, var(--scene-mid, var(--leaf-mid)) 0 55%, transparent 58%),
+        radial-gradient(ellipse 12px 25px at 38% 54%, var(--scene-soft, var(--leaf-soft)) 0 54%, transparent 59%),
+        linear-gradient(137deg, transparent 0 47%, var(--scene-motif-line, var(--leaf-line)) 48% 50%, transparent 51%);
+    }
+    .detail-pile[data-scene="summer"]::before {
+      inset: -28px auto auto -28px;
+      width: 240px;
+      height: 145px;
+      background:
+        radial-gradient(ellipse 70px 18px at 28% 32%, transparent 40%, var(--scene-mid, var(--leaf-mid)) 42% 45%, transparent 47%),
+        radial-gradient(ellipse 96px 22px at 58% 52%, transparent 41%, var(--scene-soft, var(--leaf-soft)) 43% 45%, transparent 47%),
+        linear-gradient(102deg, transparent 0 62%, var(--scene-motif-line, var(--leaf-line)) 63% 64%, transparent 65%);
+    }
+    .detail-pile[data-scene="autumn"]::before {
+      inset: -28px auto auto -20px;
+      width: 225px;
+      height: 165px;
+      background:
+        radial-gradient(circle at 38% 25%, var(--scene-strong, var(--leaf-strong)) 0 6px, transparent 7px),
+        radial-gradient(circle at 50% 34%, var(--scene-mid, var(--leaf-mid)) 0 5px, transparent 6px),
+        radial-gradient(circle at 62% 27%, var(--scene-strong, var(--leaf-strong)) 0 5px, transparent 6px),
+        radial-gradient(ellipse 18px 28px at 32% 58%, var(--scene-soft, var(--leaf-soft)) 0 47%, transparent 54%),
+        radial-gradient(ellipse 16px 25px at 66% 63%, var(--scene-mid, var(--leaf-mid)) 0 47%, transparent 54%),
+        linear-gradient(122deg, transparent 0 37%, var(--scene-motif-line, var(--leaf-line)) 38% 40%, transparent 41%);
+    }
+    .detail-pile[data-scene="winter"]::before {
+      inset: -44px -34px auto auto;
+      width: 230px;
+      height: 150px;
+      background:
+        radial-gradient(circle at 28% 30%, var(--scene-soft, var(--leaf-soft)) 0 3px, transparent 4px),
+        radial-gradient(circle at 48% 19%, var(--scene-mid, var(--leaf-mid)) 0 2px, transparent 3px),
+        radial-gradient(circle at 65% 42%, var(--scene-soft, var(--leaf-soft)) 0 3px, transparent 4px),
+        linear-gradient(116deg, transparent 0 48%, var(--scene-motif-line, var(--leaf-line)) 49% 51%, transparent 52%),
+        linear-gradient(145deg, transparent 0 60%, var(--scene-soft, var(--leaf-soft)) 61% 62%, transparent 63%);
+    }
+    .detail-pile canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: auto;
+    }
+    .detail-pile-letter {
+      position: absolute;
+      left: var(--x);
+      bottom: var(--y);
+      color: var(--color);
+      font-size: var(--size);
+      font-weight: 800;
+      transform: rotate(var(--tilt));
+      line-height: 1;
+      font-family: "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif;
+      text-shadow:
+        1px 0 rgba(255, 253, 244, .72),
+        -1px 0 rgba(255, 253, 244, .72),
+        0 1px rgba(255, 253, 244, .72),
+        0 -1px rgba(255, 253, 244, .72);
+    }
+    .detail-list { display: grid; gap: 6px; margin-top: 12px; }
+    .detail-scroll {
+      max-height: 300px;
+      overflow: auto;
+      padding: 0 4px 0 0;
+      scrollbar-width: none;
+    }
+    .detail-scroll::-webkit-scrollbar { display: none; }
+    .detail-item {
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px;
+      align-items: center;
+      padding: 9px 2px; border-top: 1px solid rgba(25, 24, 20, .06);
+      font-size: 13px; font-weight: 570; line-height: 1.4;
+    }
+    .detail-item time { color: rgba(25, 24, 20, .44); font-size: 11px; font-weight: 720; white-space: nowrap; }
+    .restore-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 7px 9px;
+      color: rgba(25, 24, 20, .54);
+      background: rgba(25, 24, 20, .055);
+      font-size: 11px;
+      font-weight: 720;
+      white-space: nowrap;
+    }
+    .back-button {
+      display: none;
+    }
+
+    .settings-list { display: grid; gap: 8px; }
+    .settings-section {
+      margin: 16px 14px 2px;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 760;
+      letter-spacing: .08em;
+    }
+    .settings-section:first-child { margin-top: 0; }
+    .setting-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px;
+      min-height: 58px; padding: 10px 14px;
+      border-top: 1px solid rgba(25, 24, 20, .065);
+    }
+    .setting-row strong { display: block; font-size: 14px; font-weight: 620; }
+    .setting-row span { display: block; margin-top: 4px; color: rgba(25, 24, 20, .45); font-size: 11px; font-weight: 620; line-height: 1.45; }
+    .switch {
+      position: relative; width: 42px; height: 25px; border: 0; border-radius: 999px;
+      background: rgba(25, 24, 20, .14);
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px;
+      border-radius: 999px; background: #fffef9; box-shadow: 0 2px 8px rgba(25, 24, 20, .16);
+      transition: transform 160ms ease;
+    }
+    .switch.on { background: var(--green); }
+    .switch.on::after { transform: translateX(17px); }
+    .value-select, .value-pill {
+      min-width: 76px; padding: 8px 10px; border: 0; border-radius: 999px;
+      color: rgba(25, 24, 20, .56); background: rgba(255, 255, 255, .42);
+      font-size: 12px; font-weight: 720; text-align: center; outline: 0;
+    }
+    .value-pill { min-width: 52px; }
+
+    .bottom-nav {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      min-height: 66px; padding: 6px 12px 9px;
+      border-top: 1px solid rgba(25, 24, 20, .08);
+      background: rgba(255, 254, 249, .82); backdrop-filter: blur(22px);
+      pointer-events: auto;
+    }
+    .nav-button {
+      display: grid; place-items: center; gap: 4px;
+      border: 0; border-radius: 14px; color: rgba(25, 24, 20, .45);
+      background: transparent; font-size: 11px; font-weight: 740;
+    }
+    .nav-mark { width: 22px; height: 20px; color: currentColor; }
+    .nav-button.active { color: var(--green); background: transparent; }
+
+    .modal, .toast {
+      position: absolute; z-index: 7; pointer-events: auto;
+      background: rgba(255, 254, 249, .9); backdrop-filter: blur(24px);
+      border: 1px solid rgba(25, 24, 20, .08); box-shadow: 0 18px 44px rgba(49, 40, 28, .14);
+    }
+    .modal {
+      left: 14px; right: 14px; bottom: 84px; display: none; gap: 10px;
+      padding: 14px; border-radius: 20px;
+    }
+    .modal.active { display: grid; }
+    .modal input { width: 100%; min-height: 42px; border: 0; border-bottom: 1px solid rgba(25, 24, 20, .1); outline: 0; background: transparent; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .modal-actions button {
+      min-height: 38px; border: 0; border-radius: 12px; background: rgba(25, 24, 20, .055); font-size: 13px; font-weight: 720;
+    }
+    .modal-actions .danger { color: #a95b4c; }
+    .reminder-modal {
+      align-content: end;
+      padding: 18px 12px 86px;
+    }
+    .reminder-sheet {
+      width: min(100%, 456px);
+      max-height: min(82dvh, 720px);
+      overflow: auto;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 254, 249, .94);
+      box-shadow: 0 22px 58px rgba(49, 40, 28, .16);
+      backdrop-filter: blur(24px);
+      scrollbar-width: none;
+    }
+    .reminder-sheet::-webkit-scrollbar { display: none; }
+    .reminder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .reminder-head strong { font-size: 17px; font-weight: 720; }
+    .reminder-close {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(25, 24, 20, .055);
+      font-size: 18px;
+    }
+    .reminder-form { display: grid; gap: 8px; margin-bottom: 14px; }
+    .reminder-form input,
+    .reminder-form select {
+      width: 100%;
+      min-height: 40px;
+      border: 0;
+      border-radius: 14px;
+      padding: 0 12px;
+      background: rgba(25, 24, 20, .045);
+      font-size: 13px;
+      font-weight: 620;
+    }
+    .reminder-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .reminder-weekdays {
+      display: none;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .reminder-weekdays button {
+      min-height: 30px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(25, 24, 20, .055);
+      color: rgba(25, 24, 20, .62);
+      font-size: 11px;
+      font-weight: 720;
+    }
+    .reminder-weekdays button.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .reminder-submit {
+      min-height: 42px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fffef9;
+      font-weight: 760;
+    }
+    .reminder-list { display: grid; gap: 8px; }
+    .reminder-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 2px;
+      border-top: 1px solid rgba(25, 24, 20, .075);
+    }
+    .reminder-item strong { display: block; font-size: 13px; font-weight: 690; }
+    .reminder-item span { display: block; margin-top: 4px; color: rgba(25, 24, 20, .45); font-size: 11px; font-weight: 620; }
+    .reminder-remove {
+      min-width: 58px;
+      min-height: 30px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(25, 24, 20, .055);
+      color: rgba(25, 24, 20, .58);
+      font-size: 12px;
+      font-weight: 720;
+    }
+    .toast {
+      top: 14px; right: 14px; display: none; align-items: center; justify-content: space-between; gap: 12px;
+      min-height: 38px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 680;
+    }
+    .toast.active { display: flex; }
+    .toast button { border: 0; background: transparent; color: var(--green); font-weight: 780; }
+
+    @media (min-width: 720px) {
+      body { display: grid; place-items: center; min-height: 100vh; padding: 22px; overflow: auto; }
+      .phone { height: min(860px, calc(100vh - 44px)); border: 1px solid rgba(25, 24, 20, .08); border-radius: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <div class="season-graphics" aria-hidden="true">
+      <svg class="season-art season-spring" viewBox="0 0 480 860" preserveAspectRatio="none">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M390 10 C374 54 352 91 329 132 C318 151 310 168 302 187" stroke="rgba(70,94,49,.33)" stroke-width="6"/>
+          <path d="M370 56 C355 40 343 39 333 50 C350 62 362 65 370 56Z" fill="rgba(91,121,64,.36)"/>
+          <path d="M346 94 C333 78 318 77 307 90 C323 101 337 105 346 94Z" fill="rgba(128,149,82,.28)"/>
+          <path d="M324 132 C310 117 294 119 284 133 C302 143 315 145 324 132Z" fill="rgba(91,121,64,.32)"/>
+          <path d="M404 36 C421 24 436 27 443 43 C424 48 412 47 404 36Z" fill="rgba(129,150,83,.3)"/>
+          <path d="M378 76 C396 65 411 69 417 85 C398 90 386 88 378 76Z" fill="rgba(166,177,105,.24)"/>
+          <path d="M120 139 C101 151 84 160 65 164" stroke="rgba(111,134,70,.18)" stroke-width="4"/>
+          <path d="M92 153 C81 143 71 144 63 153 C75 160 85 160 92 153Z" fill="rgba(111,134,70,.19)"/>
+        </g>
+      </svg>
+      <svg class="season-art season-summer" viewBox="0 0 480 860" preserveAspectRatio="none">
+        <g fill="none" stroke-linecap="round">
+          <path d="M35 46 C72 30 126 31 157 51 C119 68 68 69 35 46Z" stroke="rgba(38,123,125,.24)" stroke-width="4"/>
+          <path d="M87 86 C116 74 158 76 184 91 C154 105 112 105 87 86Z" stroke="rgba(74,147,132,.2)" stroke-width="3.5"/>
+          <path d="M118 126 C144 117 181 119 204 132 C177 143 141 143 118 126Z" stroke="rgba(140,184,157,.19)" stroke-width="3"/>
+          <path d="M421 28 C414 83 411 133 414 190" stroke="rgba(30,93,87,.24)" stroke-width="4"/>
+          <path d="M415 78 C397 55 381 55 370 73 C390 91 405 94 415 78Z" fill="rgba(28,99,83,.25)"/>
+          <path d="M416 126 C438 104 455 106 463 126 C442 142 426 143 416 126Z" fill="rgba(69,134,111,.22)"/>
+        </g>
+      </svg>
+      <svg class="season-art season-autumn" viewBox="0 0 480 860" preserveAspectRatio="none">
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M62 -5 C78 38 92 83 102 132 C106 154 111 176 120 196" stroke="rgba(122,75,52,.23)" stroke-width="5"/>
+          <path d="M87 62 C112 56 132 61 151 76" stroke="rgba(122,75,52,.16)" stroke-width="3.5"/>
+          <circle cx="82" cy="45" r="7" fill="rgba(158,76,47,.34)"/>
+          <circle cx="99" cy="67" r="6" fill="rgba(165,117,49,.31)"/>
+          <circle cx="118" cy="82" r="5" fill="rgba(158,76,47,.29)"/>
+          <circle cx="105" cy="112" r="7" fill="rgba(165,117,49,.28)"/>
+          <path d="M126 151 C109 128 87 132 77 153 C99 168 115 169 126 151Z" fill="rgba(119,124,74,.2)"/>
+          <path d="M350 137 C380 112 418 116 438 145 C410 168 376 167 350 137Z" fill="rgba(158,76,47,.2)"/>
+          <path d="M360 141 C386 141 412 145 433 149" stroke="rgba(122,75,52,.18)" stroke-width="3"/>
+        </g>
+      </svg>
+      <svg class="season-art season-winter" viewBox="0 0 480 860" preserveAspectRatio="none">
+        <g fill="none" stroke-linecap="round">
+          <path d="M408 -6 C395 58 384 112 360 176" stroke="rgba(83,111,134,.22)" stroke-width="5"/>
+          <path d="M381 92 C356 75 337 67 314 61" stroke="rgba(83,111,134,.15)" stroke-width="4"/>
+          <path d="M374 120 C395 103 417 94 442 88" stroke="rgba(83,111,134,.14)" stroke-width="4"/>
+          <circle cx="330" cy="43" r="2.5" fill="rgba(139,148,152,.24)"/>
+          <circle cx="357" cy="122" r="3" fill="rgba(170,177,176,.21)"/>
+          <circle cx="430" cy="54" r="2.5" fill="rgba(170,177,176,.2)"/>
+          <circle cx="116" cy="170" r="2.2" fill="rgba(139,148,152,.14)"/>
+        </g>
+      </svg>
+    </div>
+    <canvas id="pile"></canvas>
+    <section class="surface">
+      <div class="view active" id="viewTasks">
+        <div class="screen-head">
+          <div>
+            <div class="screen-title">今日</div>
+            <div class="screen-subtitle" id="todayLabel">5月15日 金曜日</div>
+          </div>
+        </div>
+        <form class="composer hidden" id="composer">
+          <button class="composer-dot" type="submit" aria-label="追加"></button>
+          <input id="taskInput" maxlength="56" autocomplete="off" placeholder="新しいタスク">
+          <input class="date-input" id="dateInput" type="date" aria-label="日付">
+        </form>
+        <ul class="tasks" id="tasks"></ul>
+      </div>
+
+      <div class="view" id="viewHistory">
+        <div class="panel" id="historyPanel">
+          <div id="historyIndex">
+            <div class="section-title">履歴</div>
+            <div class="history-grid" id="historyGrid"></div>
+          </div>
+          <div id="historyDetail" hidden>
+            <button class="back-button" id="historyBack" type="button">戻る</button>
+            <div class="detail-card" id="detailCard"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" id="viewSettings">
+        <div class="panel">
+          <div class="section-title">設定</div>
+          <div class="settings-list">
+            <div class="setting-row"><div><strong>月ごとに保存</strong><span>完了済みだけ履歴へ保存。未完了は翌月へ持ち越し</span></div><button class="switch on" type="button"></button></div>
+            <div class="setting-row"><div><strong>月の切り替え日</strong><span>履歴として保存する締め日</span></div><select class="value-select"><option>1日</option><option>25日</option><option>月末</option></select></div>
+            <div class="setting-row"><div><strong>季節の色</strong><span>完了した文字色を季節ごとに切り替え</span></div><select class="value-select"><option>自動</option><option>固定</option><option>モノクロ</option></select></div>
+            <div class="setting-row"><div><strong>積もり方</strong><span>文字の落下と衝突の強さ</span></div><select class="value-select" id="pileMode"><option>自然</option><option>控えめ</option><option>しっかり</option></select></div>
+            <div class="setting-row"><div><strong>文字サイズ</strong><span>長いタスクの見え方を調整</span></div><select class="value-select" id="letterSize"><option>小</option><option selected>標準</option><option>大</option></select></div>
+            <div class="setting-row"><div><strong>日付ありを優先</strong><span>日付付きタスクを上に並べる</span></div><button class="switch on" type="button"></button></div>
+            <div class="setting-row"><div><strong>履歴の保存単位</strong><span>振り返りのまとまり</span></div><select class="value-select"><option>月ごと</option><option>週ごと</option></select></div>
+            <div class="setting-row"><div><strong>エクスポート</strong><span>JSON / CSV / 画像で保存</span></div><div class="value-pill">Local</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="add-button" id="addButton" type="button" aria-label="新しいタスクを追加">+</button>
+    <div class="toast" id="undoToast"><span>完了しました</span><button type="button" id="undoButton">取り消し</button></div>
+    <div class="modal" id="editModal">
+      <input id="editText" maxlength="56" aria-label="タスク本文">
+      <input id="editDate" type="date" aria-label="日付">
+      <div class="modal-actions">
+        <button type="button" id="editCancel">閉じる</button>
+        <button type="button" class="danger" id="editDelete">削除</button>
+        <button type="button" id="editSave">保存</button>
+      </div>
+    </div>
+
+    <div class="modal reminder-modal" id="reminderModal">
+      <div class="reminder-sheet">
+        <div class="reminder-head">
+          <strong>リマインド付きタスク</strong>
+          <button class="reminder-close" id="reminderClose" type="button" aria-label="閉じる">×</button>
+        </div>
+        <form class="reminder-form" id="reminderForm">
+          <input id="reminderText" maxlength="56" autocomplete="off" placeholder="自動で追加するタスク">
+          <div class="reminder-options">
+            <select id="reminderType" aria-label="繰り返し">
+              <option value="daily">毎日</option>
+              <option value="weekly">毎週</option>
+              <option value="monthly">毎月</option>
+              <option value="weekdays">曜日指定</option>
+              <option value="monthday">日指定</option>
+            </select>
+            <select id="reminderDay" aria-label="日指定">
+              <option value="start">月初</option>
+              <option value="end">月末</option>
+              <option value="1">1日</option>
+              <option value="5">5日</option>
+              <option value="10">10日</option>
+              <option value="15">15日</option>
+              <option value="20">20日</option>
+              <option value="25">25日</option>
+            </select>
+          </div>
+          <div class="reminder-weekdays" id="reminderWeekdays">
+            <button type="button" data-day="1">月</button>
+            <button type="button" data-day="2">火</button>
+            <button type="button" data-day="3">水</button>
+            <button type="button" data-day="4">木</button>
+            <button type="button" data-day="5">金</button>
+            <button type="button" data-day="6">土</button>
+            <button type="button" data-day="0">日</button>
+          </div>
+          <button class="reminder-submit" type="submit">追加</button>
+        </form>
+        <div class="reminder-list" id="reminderList"></div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" aria-label="画面切り替え">
+      <button class="nav-button active" type="button" data-view="tasks" aria-label="タスク"><svg class="nav-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7h7M5 15h14M5 19h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>タスク</span></button>
+      <button class="nav-button" type="button" data-view="history" aria-label="履歴"><svg class="nav-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 20h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>履歴</span></button>
+      <button class="nav-button" type="button" data-view="settings" aria-label="設定"><svg class="nav-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v3M12 17.5v3M4.6 7.8l2.6 1.5M16.8 14.7l2.6 1.5M4.6 16.2l2.6-1.5M16.8 9.3l2.6-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>設定</span></button>
+    </nav>
+  </main>
+
+  <script>
+    const appData = {
+      tasks: [],
+      completed: [],
+      reminders: []
+    };
+    const DATA_KEY = "dekitaTodoData";
+    let hasStoredData = false;
+    let monthlyArchiveEnabled = localStorage.getItem("tsumiMonthlyArchive") !== "off";
+    let monthCutoffMode = localStorage.getItem("tsumiMonthCutoff") || "end";
+
+    function loadData() {
+      try {
+        // Android ネイティブブリッジを優先（ウィジェット共有データ）
+        if (window.TsumiStore) {
+          const native = window.TsumiStore.load();
+          if (native) {
+            const saved = JSON.parse(native);
+            if (Array.isArray(saved.tasks) && Array.isArray(saved.completed)) {
+              appData.tasks = saved.tasks;
+              appData.completed = saved.completed;
+              appData.reminders = Array.isArray(saved.reminders) ? saved.reminders : [];
+              hasStoredData = true;
+              return;
+            }
+          }
+        }
+        const saved = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+        if (!saved || !Array.isArray(saved.tasks) || !Array.isArray(saved.completed)) return;
+        appData.tasks = saved.tasks;
+        appData.completed = saved.completed;
+        appData.reminders = Array.isArray(saved.reminders) ? saved.reminders : [];
+        hasStoredData = true;
+      } catch (_) {}
+    }
+    function saveData() {
+      const payload = JSON.stringify({
+        version: 1,
+        savedAt: new Date().toISOString(),
+        tasks: appData.tasks,
+        completed: appData.completed,
+        reminders: appData.reminders || []
+      });
+      localStorage.setItem(DATA_KEY, payload);
+      // Android ネイティブストアにも保存（ウィジェット用）
+      if (window.TsumiStore) {
+        try { window.TsumiStore.save(payload); } catch (_) {}
+      }
+    }
+    function downloadBackup() {
+      const payload = JSON.stringify({
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        tasks: appData.tasks,
+        completed: appData.completed,
+        reminders: appData.reminders || []
+      }, null, 2);
+      // Android: ネイティブブリッジ経由でDownloadsフォルダに保存
+      if (window.TsumiStore && window.TsumiStore.saveBackup) {
+        try {
+          const result = window.TsumiStore.saveBackup(payload, `dekita-todo-backup-${todayKey()}.json`);
+          if (result) return;
+        } catch (_) {}
+      }
+      // Web fallback
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `dekita-todo-backup-${todayKey()}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    }
+    function importBackup(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        try {
+          const imported = JSON.parse(String(reader.result || ""));
+          if (!Array.isArray(imported.tasks) || !Array.isArray(imported.completed)) return;
+          appData.tasks = imported.tasks;
+          appData.completed = imported.completed;
+          appData.reminders = Array.isArray(imported.reminders) ? imported.reminders : [];
+          completedCount = appData.completed.length;
+          particles.length = 0;
+          saveData();
+          seedInitialPile();
+          renderTasks();
+          renderHistory();
+        } catch (_) {}
+      });
+      reader.readAsText(file);
+    }
+    loadData();
+
+    const canvas = document.querySelector("#pile");
+    const ctx = canvas.getContext("2d");
+    const phone = document.querySelector("#phone");
+    const tasks = document.querySelector("#tasks");
+    const input = document.querySelector("#taskInput");
+    const dateInput = document.querySelector("#dateInput");
+    const composer = document.querySelector("#composer");
+    const addButton = document.querySelector("#addButton");
+    const undoToast = document.querySelector("#undoToast");
+    const reminderModal = document.querySelector("#reminderModal");
+    const reminderForm = document.querySelector("#reminderForm");
+    const reminderType = document.querySelector("#reminderType");
+    const reminderDay = document.querySelector("#reminderDay");
+    const reminderText = document.querySelector("#reminderText");
+    const reminderWeekdays = document.querySelector("#reminderWeekdays");
+    const reminderList = document.querySelector("#reminderList");
+    const navButtons = Array.from(document.querySelectorAll(".nav-button"));
+    const historyPanel = document.querySelector("#historyPanel");
+    const views = { tasks: document.querySelector("#viewTasks"), history: document.querySelector("#viewHistory"), settings: document.querySelector("#viewSettings") };
+    const seasonPalettes = {
+      spring: { key: "spring", label: "若葉", accent: "#667a3d", wash: "#eee7d7", paper: "#fffdf3", phoneEnd: "#f8f0de", glow: "rgba(111,134,70,.16)", glowSoft: "rgba(111,134,70,.09)", line: "rgba(102,122,61,.18)", leafStrong: "rgba(59,91,39,.38)", leafMid: "rgba(111,134,70,.3)", leafSoft: "rgba(174,183,112,.22)", leafLine: "rgba(66,88,45,.15)", leafShadow: "rgba(63,80,40,.055)", leafOpacityMain: ".48", leafOpacitySide: ".38", paperFiber: "rgba(68,52,30,.006)", paperSpeck: "rgba(109,88,51,.026)", colors: ["#667a3d", "#9ba85c", "#c69a58", "#d77d65", "#4f8f75", "#b28a98"] },
+      summer: { key: "summer", label: "涼風", accent: "#267b7d", wash: "#dde9df", paper: "#fbfff8", phoneEnd: "#eef6e8", glow: "rgba(38,123,125,.13)", glowSoft: "rgba(74,147,132,.08)", line: "rgba(38,123,125,.16)", leafStrong: "rgba(28,99,83,.34)", leafMid: "rgba(69,134,111,.29)", leafSoft: "rgba(140,184,157,.22)", leafLine: "rgba(30,93,87,.14)", leafShadow: "rgba(35,86,74,.05)", leafOpacityMain: ".44", leafOpacitySide: ".34", paperFiber: "rgba(36,60,48,.006)", paperSpeck: "rgba(57,101,83,.023)", colors: ["#267b7d", "#4a937c", "#d0a94b", "#79aeb0", "#86a85c", "#2c6975"] },
+      autumn: { key: "autumn", label: "実り", accent: "#b66a46", wash: "#ead8c3", paper: "#fff9ee", phoneEnd: "#f6e5d3", glow: "rgba(168,93,61,.14)", glowSoft: "rgba(158,118,51,.09)", line: "rgba(168,93,61,.17)", leafStrong: "rgba(158,76,47,.4)", leafMid: "rgba(165,117,49,.34)", leafSoft: "rgba(119,124,74,.22)", leafLine: "rgba(122,75,52,.17)", leafShadow: "rgba(103,68,43,.055)", leafOpacityMain: ".5", leafOpacitySide: ".39", paperFiber: "rgba(83,55,32,.006)", paperSpeck: "rgba(137,86,45,.026)", colors: ["#b66a46", "#c17858", "#bf9146", "#8d965f", "#a16f52", "#d28a58"] },
+      winter: { key: "winter", label: "雪紙", accent: "#637f94", wash: "#e4e9e6", paper: "#fcfffc", phoneEnd: "#eef4f2", glow: "rgba(83,111,134,.1)", glowSoft: "rgba(112,134,140,.06)", line: "rgba(83,111,134,.15)", leafStrong: "rgba(81,103,115,.27)", leafMid: "rgba(139,148,152,.24)", leafSoft: "rgba(170,177,176,.18)", leafLine: "rgba(83,111,134,.13)", leafShadow: "rgba(76,85,92,.04)", leafOpacityMain: ".36", leafOpacitySide: ".28", paperFiber: "rgba(43,58,64,.005)", paperSpeck: "rgba(74,89,96,.02)", colors: ["#5f7f95", "#78909c", "#8fa3aa", "#6f9aa3", "#8b86a0", "#6b7f8f"] }
+    };
+    let seasonMode = localStorage.getItem("tsumiSeasonMode") || "auto";
+    let backgroundMode = localStorage.getItem("tsumiBackgroundMode") || "auto";
+    let letterSizeMode = localStorage.getItem("tsumiLetterSize") || "standard";
+    let pileModeSetting = localStorage.getItem("tsumiPileMode") || "natural";
+    let currentSeason = getSeason(new Date());
+    let season = seasonPalettes[currentSeason];
+    const LETTER_RADIUS_MIN = 6.8;
+    const LETTER_RADIUS_RANGE = 3.6;
+    const LETTER_FONT_SCALE = 1.36;
+    const LETTER_COLLISION_FACTOR = .72;
+    const particles = [];
+    let activeView = "tasks";
+    let width = 0, height = 0, dpr = 1, completedCount = appData.completed.length, editingTask = null, undoRecord = null, undoTimer = null, currentHistoryMonth = "";
+    let historyAnimationFrame = null, currentHistoryPile = null, lastPileBurst = 0, lastTaskPileBurst = 0;
+
+    function resolveSeasonKey(mode) {
+      return mode === "auto" ? getSeason(new Date()) : mode;
+    }
+    function applyBackgroundStyles(background) {
+      document.documentElement.style.setProperty("--season-wash", background.wash);
+      document.documentElement.style.setProperty("--season-paper", background.paper);
+      document.documentElement.style.setProperty("--season-glow", background.glow);
+      document.documentElement.style.setProperty("--season-glow-soft", background.glowSoft);
+      document.documentElement.style.setProperty("--phone-end", background.phoneEnd);
+      document.documentElement.style.setProperty("--leaf-strong", background.leafStrong);
+      document.documentElement.style.setProperty("--leaf-mid", background.leafMid);
+      document.documentElement.style.setProperty("--leaf-soft", background.leafSoft);
+      document.documentElement.style.setProperty("--leaf-line", background.leafLine);
+      document.documentElement.style.setProperty("--leaf-shadow", background.leafShadow);
+      document.documentElement.style.setProperty("--leaf-opacity-main", background.leafOpacityMain);
+      document.documentElement.style.setProperty("--leaf-opacity-side", background.leafOpacitySide);
+      document.documentElement.style.setProperty("--paper-fiber", background.paperFiber);
+      document.documentElement.style.setProperty("--paper-speck", background.paperSpeck);
+      document.documentElement.dataset.scene = background.key;
+    }
+    function applySeasonVisuals({ recolor = false } = {}) {
+      currentSeason = resolveSeasonKey(seasonMode);
+      season = seasonPalettes[currentSeason];
+      const background = seasonPalettes[resolveSeasonKey(backgroundMode)];
+      document.documentElement.style.setProperty("--green", season.accent);
+      document.documentElement.style.setProperty("--green-soft", `${season.accent}1f`);
+      applyBackgroundStyles(background);
+      if (recolor) {
+        particles.forEach((letter, index) => { letter.color = season.colors[index % season.colors.length]; });
+        renderHistory();
+      }
+      updateSeasonSettingLabels();
+    }
+
+    function getSeason(date) {
+      const month = date.getMonth() + 1;
+      if (month >= 3 && month <= 5) return "spring";
+      if (month >= 6 && month <= 8) return "summer";
+      if (month >= 9 && month <= 11) return "autumn";
+      return "winter";
+    }
+    function todayKey() { return new Date().toISOString().slice(0, 10); }
+    function floorY() { return height - 96; }
+    function sidePadding() { return 7; }
+    function formatDate(value) {
+      if (!value) return "";
+      const [year, month, day] = value.split("-");
+      const compact = `${Number(month)}/${Number(day)}`;
+      return Number(year) === new Date().getFullYear() ? compact : `${year}/${compact}`;
+    }
+    function monthKey(value) { return value.slice(0, 7).replace("-", "."); }
+    function archiveMonthKey(value) {
+      if (monthCutoffMode !== "25") return monthKey(value);
+      const date = new Date(`${value}T00:00:00`);
+      if (date.getDate() >= 25) date.setMonth(date.getMonth() + 1, 1);
+      return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`;
+    }
+    function countLetters(records) { return records.reduce((sum, item) => sum + Array.from(item.text.replace(/\s/g, "")).length, 0); }
+    function recordDate(record) { return record.date || record.completedAt?.slice(0, 10) || todayKey(); }
+    function seasonKeyForDate(value) { return getSeason(new Date(`${value}T00:00:00`)); }
+    function seasonKeyForMonth(month) { return seasonKeyForDate(`${month.replace(".", "-")}-01`); }
+    function recordPalette(record) { return seasonPalettes[seasonKeyForDate(recordDate(record))]; }
+    function monthPalette(month) { return seasonPalettes[seasonKeyForMonth(month)]; }
+    function recordColor(records, index) {
+      const record = records[index % Math.max(records.length, 1)];
+      const palette = record ? recordPalette(record) : season;
+      return palette.colors[index % palette.colors.length];
+    }
+    function applySceneStyles(element, palette) {
+      element.style.setProperty("--scene-paper", palette.paper);
+      element.style.setProperty("--scene-end", palette.phoneEnd);
+      element.style.setProperty("--scene-glow", palette.glow);
+      element.style.setProperty("--scene-glow-soft", palette.glowSoft);
+      element.style.setProperty("--scene-line", `${palette.line}`);
+      element.style.setProperty("--scene-fiber", palette.paperFiber);
+      element.style.setProperty("--scene-strong", palette.leafStrong);
+      element.style.setProperty("--scene-mid", palette.leafMid);
+      element.style.setProperty("--scene-soft", palette.leafSoft);
+      element.style.setProperty("--scene-motif-line", palette.leafLine);
+      element.dataset.scene = palette.key;
+    }
+    function letterSizeMultiplier() {
+      return { small: .86, standard: 1, large: 1.16 }[letterSizeMode] || 1;
+    }
+    function pileModeConfig() {
+      return {
+        quiet: { gravity: .84, air: .987, drag: .986 },
+        natural: { gravity: 1, air: .995, drag: .992 },
+        lively: { gravity: 1.18, air: .997, drag: .996 }
+      }[pileModeSetting] || { gravity: 1, air: .995, drag: .992 };
+    }
+
+    function resize() {
+      const previousFloor = height ? floorY() : null;
+      const rect = phone.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width; height = rect.height;
+      canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (previousFloor !== null) {
+        const floorDelta = floorY() - previousFloor;
+        particles.forEach(letter => {
+          if (letter.settled) letter.y += floorDelta;
+          letter.x = Math.max(letter.r + sidePadding(), Math.min(width - letter.r - sidePadding(), letter.x));
+          if (letter.y > floorY() - letter.r) letter.y = floorY() - letter.r;
+        });
+      }
+    }
+    class Letter {
+      constructor(char, x, y, color, delay) {
+        this.char = char; this.x = x; this.y = y;
+        this.vx = (Math.random() - .5) * 3.1; this.vy = -1.5 - Math.random() * 2.4;
+        this.r = LETTER_RADIUS_MIN + Math.random() * LETTER_RADIUS_RANGE; this.angle = (Math.random() - .5) * .95;
+        this.va = (Math.random() - .5) * .07; this.color = color; this.delay = delay; this.life = 0; this.settled = false;
+      }
+      step() {
+        this.life += 1; if (this.life < this.delay || this.settled) return;
+        const mode = pileModeConfig();
+        this.vy += .34 * mode.gravity; this.vx *= mode.drag; this.vy *= mode.air; this.x += this.vx; this.y += this.vy; this.angle += this.va;
+        if (this.x < this.r + sidePadding()) { this.x = this.r + sidePadding(); this.vx *= -.18; }
+        if (this.x > width - this.r - sidePadding()) { this.x = width - this.r - sidePadding(); this.vx *= -.18; }
+        if (this.y > floorY() - this.r) {
+          this.y = floorY() - this.r; this.vy *= -.22; this.vx *= .58; this.va *= .45;
+          this.angle = Math.max(-1.05, Math.min(1.05, this.angle));
+        }
+      }
+      draw() {
+        if (this.life < this.delay) return;
+        ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle);
+        ctx.font = `800 ${this.r * LETTER_FONT_SCALE * letterSizeMultiplier()}px "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 2.4;
+        ctx.strokeStyle = "rgba(255,253,244,.72)"; ctx.fillStyle = this.color;
+        ctx.strokeText(this.char, 0, 1); ctx.fillText(this.char, 0, 0); ctx.restore();
+      }
+    }
+    class HistoryLetter {
+      constructor(char, x, y, color, delay, bounds) {
+        this.char = char; this.x = x; this.y = y; this.bounds = bounds;
+        this.vx = (Math.random() - .5) * 2.2; this.vy = -1 - Math.random() * 2.2;
+        this.r = LETTER_RADIUS_MIN + Math.random() * LETTER_RADIUS_RANGE; this.angle = (Math.random() - .5) * .95;
+        this.va = (Math.random() - .5) * .08; this.color = color; this.delay = delay; this.life = 0; this.settled = false;
+      }
+      floorY() { return this.bounds.height - 10; }
+      step() {
+        this.life += 1; if (this.life < this.delay || this.settled) return;
+        const mode = pileModeConfig();
+        this.vy += .46 * mode.gravity; this.vx *= Math.min(.997, mode.drag); this.vy *= mode.air; this.x += this.vx; this.y += this.vy; this.angle += this.va;
+        if (this.x < this.r + 4) { this.x = this.r + 4; this.vx *= -.16; }
+        if (this.x > this.bounds.width - this.r - 4) { this.x = this.bounds.width - this.r - 4; this.vx *= -.16; }
+        if (this.y > this.floorY() - this.r) {
+          this.y = this.floorY() - this.r; this.vy *= -.18; this.vx *= .56; this.va *= .45;
+          this.angle = Math.max(-1.05, Math.min(1.05, this.angle));
+        }
+      }
+      draw(context) {
+        if (this.life < this.delay) return;
+        context.save(); context.translate(this.x, this.y); context.rotate(this.angle);
+        context.font = `800 ${this.r * LETTER_FONT_SCALE * letterSizeMultiplier()}px "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif`;
+        context.textAlign = "center"; context.textBaseline = "middle"; context.lineWidth = 2.4;
+        context.strokeStyle = "rgba(255,253,244,.72)"; context.fillStyle = this.color;
+        context.strokeText(this.char, 0, 1); context.fillText(this.char, 0, 0); context.restore();
+      }
+    }
+    function solvePhysics() {
+      const live = particles.filter(p => p.life >= p.delay);
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+          const a = live[i], b = live[j], dx = b.x - a.x, dy = b.y - a.y, min = (a.r + b.r) * LETTER_COLLISION_FACTOR, distSq = dx * dx + dy * dy;
+          if (distSq <= 0 || distSq > min * min) continue;
+          const dist = Math.sqrt(distSq), overlap = (min - dist) / 2, nx = dx / dist, ny = dy / dist;
+          a.x -= nx * overlap; a.y -= ny * overlap; b.x += nx * overlap; b.y += ny * overlap;
+        }
+      }
+      live.forEach(p => {
+        const speed = Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.va * 10);
+        if (p.y > floorY() - p.r - 8 && speed < .56) {
+          p.settled = true; p.vx = 0; p.vy = 0; p.va = 0;
+          p.angle = Math.max(-1.05, Math.min(1.05, p.angle));
+        }
+      });
+    }
+    function solveHistoryPhysics(live) {
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+          const a = live[i], b = live[j], dx = b.x - a.x, dy = b.y - a.y, min = (a.r + b.r) * LETTER_COLLISION_FACTOR, distSq = dx * dx + dy * dy;
+          if (distSq <= 0 || distSq > min * min) continue;
+          const dist = Math.sqrt(distSq), overlap = (min - dist) / 2, nx = dx / dist, ny = dy / dist;
+          a.x -= nx * overlap; a.y -= ny * overlap; b.x += nx * overlap; b.y += ny * overlap;
+        }
+      }
+      live.forEach(p => {
+        const speed = Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.va * 10);
+        if (p.y > p.floorY() - p.r - 8 && speed < .7) {
+          p.settled = true; p.vx = 0; p.vy = 0; p.va = 0;
+          p.angle = Math.max(-1.05, Math.min(1.05, p.angle));
+        }
+      });
+    }
+    function burstLetters(letters, x, y, strength = 5.8, radius = 86) {
+      letters.forEach(letter => {
+        if (letter.life < letter.delay) return;
+        const dx = letter.x - x, dy = letter.y - y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (!dist || dist > radius) return;
+        const force = (1 - dist / radius) * strength;
+        letter.settled = false;
+        letter.vx += dx / dist * force + (Math.random() - .5) * 1.1;
+        letter.vy += dy / dist * force - 1.7;
+        letter.va += (Math.random() - .5) * .12;
+      });
+    }
+    function taskPilePoint(event) {
+      const rect = phone.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+    function isTaskPileZone(event) {
+      if (activeView !== "tasks") return false;
+      if (event.target.closest("button, input, select, .task, .composer")) return false;
+      const point = taskPilePoint(event);
+      const addTop = addButton.getBoundingClientRect().top - phone.getBoundingClientRect().top;
+      const top = Math.min(addTop + 8, floorY() - 58);
+      return point.y >= top && point.y <= floorY() + 18;
+    }
+    function nudgeTaskPile(event, strength = 3.2, radius = 56) {
+      const point = taskPilePoint(event);
+      burstLetters(particles, point.x, point.y, strength, radius);
+    }
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      if (activeView === "tasks") {
+        particles.forEach(p => p.step()); solvePhysics(); particles.forEach(p => p.draw());
+      }
+      requestAnimationFrame(animate);
+    }
+    function rain(text) {
+      const chars = Array.from(text.replace(/\s/g, ""));
+      const color = season.colors[completedCount % season.colors.length], startY = Math.max(132, height * .23);
+      chars.forEach((char, i) => {
+        const spread = Math.min(width - sidePadding() * 2 - 18, Math.max(width * .92, chars.length * 7.2));
+        const base = width / 2 - spread / 2;
+        const x = base + (i / Math.max(chars.length - 1, 1)) * spread + (Math.random() - .5) * 32;
+        const safeX = Math.max(sidePadding() + 12, Math.min(width - sidePadding() - 12, x));
+        particles.push(new Letter(char, safeX, startY - Math.random() * 60, color, i * 3 + Math.random() * 16));
+      });
+      return color;
+    }
+    function seedInitialPile() {
+      if (particles.length || !width || !height) return;
+      const chars = Array.from(appData.completed.map(item => item.text).join("").replace(/\s/g, "")).slice(0, 120);
+      chars.forEach((char, index) => {
+        const color = appData.completed[index % appData.completed.length]?.color || season.colors[index % season.colors.length];
+        const letter = new Letter(char, 0, 0, color, 0);
+        const columns = Math.max(16, Math.floor(width / 15));
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        const cell = (width - sidePadding() * 2 - 18) / columns;
+        letter.x = sidePadding() + 10 + column * cell + Math.random() * Math.max(4, cell - 4);
+        letter.y = floorY() - letter.r - row * (letter.r * .72) - Math.random() * 2.8;
+        letter.angle = Math.max(-.95, Math.min(.95, (Math.random() - .5) * 1.25));
+        letter.vx = 0;
+        letter.vy = 0;
+        letter.va = 0;
+        letter.life = 1;
+        letter.settled = true;
+        particles.push(letter);
+      });
+    }
+
+    function dateKey(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+    function lastDayOfMonth(date) {
+      return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    }
+    function reminderDueToday(reminder, date = new Date()) {
+      const day = date.getDay();
+      const dateOfMonth = date.getDate();
+      if (reminder.type === "daily") return true;
+      if (reminder.type === "weekly") return day === 1;
+      if (reminder.type === "monthly") return dateOfMonth === 1;
+      if (reminder.type === "weekdays") return (reminder.weekdays || []).map(Number).includes(day);
+      if (reminder.type === "monthday") {
+        if (reminder.day === "start") return dateOfMonth === 1;
+        if (reminder.day === "end") return dateOfMonth === lastDayOfMonth(date);
+        return dateOfMonth === Number(reminder.day || 1);
+      }
+      return false;
+    }
+    function reminderLabel(reminder) {
+      const names = ["日", "月", "火", "水", "木", "金", "土"];
+      if (reminder.type === "daily") return "毎日";
+      if (reminder.type === "weekly") return "毎週 月曜";
+      if (reminder.type === "monthly") return "毎月 月初";
+      if (reminder.type === "weekdays") return `曜日指定 ${(reminder.weekdays || []).map(day => names[Number(day)]).join("・") || "未選択"}`;
+      if (reminder.type === "monthday") return reminder.day === "start" ? "日指定 月初" : reminder.day === "end" ? "日指定 月末" : `日指定 ${reminder.day}日`;
+      return "リマインド";
+    }
+    function materializeReminders() {
+      const today = todayKey();
+      let changed = false;
+      (appData.reminders || []).forEach(reminder => {
+        if (reminder.lastCreated === today || !reminderDueToday(reminder)) return;
+        const exists = appData.tasks.some(task => task.reminderId === reminder.id && task.date === today);
+        if (!exists) {
+          appData.tasks.push({
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            text: reminder.text,
+            date: today,
+            created: Date.now(),
+            reminderId: reminder.id
+          });
+          changed = true;
+        }
+        if (reminder.lastCreated !== today) {
+          reminder.lastCreated = today;
+          changed = true;
+        }
+      });
+      if (changed) saveData();
+    }
+
+    function groupedTasks() {
+      const today = todayKey();
+      return [
+        ["今日", appData.tasks.filter(t => t.date === today)],
+        ["予定", appData.tasks.filter(t => t.date && t.date !== today).sort((a, b) => a.date.localeCompare(b.date))],
+        ["いつでも", appData.tasks.filter(t => !t.date).sort((a, b) => b.created - a.created)]
+      ].filter(([, list]) => list.length);
+    }
+    function renderTasks() {
+      tasks.innerHTML = "";
+      groupedTasks().forEach(([label, list]) => {
+        const heading = document.createElement("li");
+        heading.className = "group-label"; heading.textContent = label; tasks.appendChild(heading);
+        list.forEach(task => tasks.appendChild(createTaskElement(task)));
+      });
+    }
+    function createTaskElement(task) {
+      const li = document.createElement("li");
+      li.className = "task";
+      if (task.date && task.date < todayKey()) li.classList.add("overdue");
+      const btn = document.createElement("button");
+      btn.className = "check"; btn.type = "button"; btn.setAttribute("aria-label", `${task.text}を完了`);
+      const span = document.createElement("span");
+      span.className = "task-text"; span.textContent = task.text;
+      const time = document.createElement("time");
+      time.className = "task-date"; time.textContent = formatDate(task.date); if (task.date) time.dateTime = task.date;
+      btn.addEventListener("click", () => completeTask(task, li));
+      li.addEventListener("click", event => {
+        if (event.target.closest(".check")) return;
+        openEdit(task);
+      });
+      li.addEventListener("dblclick", () => openEdit(task));
+      let pressTimer, pressX = 0, pressY = 0;
+      li.addEventListener("pointerdown", event => {
+        pressX = event.clientX; pressY = event.clientY;
+        pressTimer = setTimeout(() => openEdit(task), 520);
+      });
+      li.addEventListener("pointermove", event => {
+        if (Math.abs(event.clientX - pressX) + Math.abs(event.clientY - pressY) > 10) clearTimeout(pressTimer);
+      });
+      li.addEventListener("pointerup", () => clearTimeout(pressTimer));
+      li.addEventListener("pointerleave", () => clearTimeout(pressTimer));
+      li.append(btn, span, time);
+      return li;
+    }
+    function completeTask(task, element) {
+      element.classList.add("done");
+      const color = rain(task.text);
+      completedCount += 1;
+      const completed = { text: task.text, date: task.date || todayKey(), completedAt: new Date().toISOString(), color };
+      undoRecord = { task, completed };
+      clearTimeout(undoTimer);
+      undoToast.classList.add("active");
+      undoTimer = setTimeout(() => undoToast.classList.remove("active"), 4200);
+      setTimeout(() => {
+        appData.tasks = appData.tasks.filter(item => item.id !== task.id);
+        appData.completed.unshift(completed);
+        saveData();
+        renderTasks(); renderHistory();
+      }, 260);
+    }
+    document.querySelector("#undoButton").addEventListener("click", () => {
+      if (!undoRecord) return;
+      appData.completed = appData.completed.filter(item => item !== undoRecord.completed);
+      appData.tasks.push(undoRecord.task);
+      completedCount = Math.max(0, completedCount - 1);
+      undoRecord = null; undoToast.classList.remove("active");
+      saveData();
+      renderTasks(); renderHistory();
+    });
+    function addTask(text, date = "") {
+      appData.tasks.push({ id: Date.now(), text, date, created: Date.now() });
+      saveData();
+      renderTasks();
+    }
+
+    const editModal = document.querySelector("#editModal"), editText = document.querySelector("#editText"), editDate = document.querySelector("#editDate");
+    function openEdit(task) {
+      editingTask = task; editText.value = task.text; editDate.value = task.date || ""; editModal.classList.add("active"); editText.focus();
+    }
+    document.querySelector("#editCancel").addEventListener("click", () => editModal.classList.remove("active"));
+    document.querySelector("#editSave").addEventListener("click", () => {
+      if (!editingTask) return;
+      editingTask.text = editText.value.trim() || editingTask.text; editingTask.date = editDate.value;
+      saveData();
+      editModal.classList.remove("active"); renderTasks();
+    });
+    document.querySelector("#editDelete").addEventListener("click", () => {
+      if (!editingTask) return;
+      appData.tasks = appData.tasks.filter(item => item.id !== editingTask.id);
+      saveData();
+      editModal.classList.remove("active"); renderTasks();
+    });
+
+    function renderReminderManager() {
+      if (!reminderList) return;
+      reminderList.innerHTML = "";
+      const reminders = appData.reminders || [];
+      if (!reminders.length) {
+        const empty = document.createElement("div");
+        empty.className = "reminder-item";
+        empty.innerHTML = "<div><strong>登録なし</strong><span>リマインドを追加すると、該当日にタスクへ自動登録されます</span></div>";
+        reminderList.appendChild(empty);
+        return;
+      }
+      reminders.forEach(reminder => {
+        const item = document.createElement("div");
+        item.className = "reminder-item";
+        item.innerHTML = `<div><strong>${reminder.text}</strong><span>${reminderLabel(reminder)}</span></div>`;
+        const remove = document.createElement("button");
+        remove.className = "reminder-remove";
+        remove.type = "button";
+        remove.textContent = "解除";
+        remove.addEventListener("click", () => {
+          appData.reminders = appData.reminders.filter(entry => entry.id !== reminder.id);
+          saveData();
+          renderReminderManager();
+        });
+        item.appendChild(remove);
+        reminderList.appendChild(item);
+      });
+    }
+    function openReminderManager() {
+      renderReminderManager();
+      reminderModal.classList.add("active");
+      reminderText.focus();
+    }
+    function syncReminderForm() {
+      const custom = reminderType.value === "weekdays";
+      reminderWeekdays.style.display = custom ? "grid" : "none";
+      reminderDay.disabled = !["monthday"].includes(reminderType.value);
+    }
+    document.querySelector("#reminderClose").addEventListener("click", () => reminderModal.classList.remove("active"));
+    reminderType.addEventListener("change", syncReminderForm);
+    reminderWeekdays.querySelectorAll("button").forEach(button => {
+      button.addEventListener("click", () => button.classList.toggle("active"));
+    });
+    reminderForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = reminderText.value.trim();
+      if (!text) return;
+      const type = reminderType.value;
+      const weekdays = Array.from(reminderWeekdays.querySelectorAll("button.active")).map(button => Number(button.dataset.day));
+      appData.reminders ||= [];
+      appData.reminders.push({
+        id: Date.now(),
+        text,
+        type,
+        day: reminderDay.value,
+        weekdays: type === "weekdays" ? weekdays : [],
+        lastCreated: ""
+      });
+      reminderText.value = "";
+      reminderWeekdays.querySelectorAll("button").forEach(button => button.classList.remove("active"));
+      saveData();
+      materializeReminders();
+      renderTasks();
+      renderReminderManager();
+    });
+    syncReminderForm();
+
+    function historyGroups() {
+      if (!monthlyArchiveEnabled) return {};
+      const groups = {};
+      appData.completed.forEach(item => {
+        const key = archiveMonthKey(item.date || item.completedAt.slice(0, 10));
+        groups[key] ||= [];
+        groups[key].push(item);
+      });
+      return groups;
+    }
+
+    function createPilePreview(records, className = "mini-letter", scenePalette = null) {
+      const pile = document.createElement("div");
+      pile.className = className === "mini-letter" ? "mini-strata" : "detail-pile";
+      if (className !== "mini-letter") {
+        const palette = scenePalette || recordPalette(records[0] || {});
+        applySceneStyles(pile, palette);
+        const detailCanvas = document.createElement("canvas");
+        pile.appendChild(detailCanvas);
+        requestAnimationFrame(() => playHistoryPile(detailCanvas, records));
+        return pile;
+      }
+      const text = records.map(r => r.text).join("").replace(/\s/g, "") || "TSUMI";
+      const chars = Array.from(text).slice(0, className === "mini-letter" ? 18 : 72);
+
+      chars.forEach((char, index) => {
+        const span = document.createElement("span");
+        span.className = className;
+        span.textContent = char;
+        span.style.setProperty("--tilt", `${-14 + Math.random() * 28}deg`);
+
+        if (className !== "mini-letter") {
+          const radius = LETTER_RADIUS_MIN + (index % 7) / 6 * LETTER_RADIUS_RANGE;
+          const spacingPx = (radius + LETTER_RADIUS_MIN + LETTER_RADIUS_RANGE / 2) * LETTER_COLLISION_FACTOR;
+          const columnStep = spacingPx / 4.1;
+          const rowStep = spacingPx;
+          const columnCount = Math.max(18, Math.floor(94 / columnStep));
+          const column = index % columnCount;
+          const row = Math.floor(index / columnCount);
+          const isSideways = Math.random() < .45;
+          const tilt = isSideways
+            ? (Math.random() < .5 ? -82 : 82) + (Math.random() - .5) * 26
+            : -38 + Math.random() * 76;
+          span.style.setProperty("--x", `${2 + column * columnStep + (Math.random() - .5) * .9}%`);
+          span.style.setProperty("--y", `${row * rowStep + Math.random() * 1.6}px`);
+          span.style.setProperty("--size", `${radius * LETTER_FONT_SCALE}px`);
+          span.style.setProperty("--tilt", `${tilt}deg`);
+          span.style.setProperty("--color", recordColor(records, index));
+        } else {
+          span.style.color = recordColor(records, index);
+        }
+
+        pile.appendChild(span);
+      });
+
+      return pile;
+    }
+    function playHistoryPile(targetCanvas, records) {
+      if (historyAnimationFrame) cancelAnimationFrame(historyAnimationFrame);
+      const rect = targetCanvas.parentElement.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      targetCanvas.width = Math.floor(rect.width * pixelRatio);
+      targetCanvas.height = Math.floor(rect.height * pixelRatio);
+      targetCanvas.style.width = `${rect.width}px`;
+      targetCanvas.style.height = `${rect.height}px`;
+
+      const context = targetCanvas.getContext("2d");
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      const bounds = { width: rect.width, height: rect.height };
+      const text = records.map(r => r.text).join("").replace(/\s/g, "") || "TSUMI";
+      const chars = Array.from(text).slice(0, 96);
+      const spread = Math.min(bounds.width - 20, Math.max(bounds.width * .88, chars.length * 7.2));
+      const base = bounds.width / 2 - spread / 2;
+      const historyLetters = chars.map((char, index) => {
+        const x = base + (index / Math.max(chars.length - 1, 1)) * spread + (Math.random() - .5) * 34;
+        const safeX = Math.max(14, Math.min(bounds.width - 14, x));
+        const y = -20 - Math.random() * 58;
+        const color = recordColor(records, index);
+        return new HistoryLetter(char, safeX, y, color, index * 2.2 + Math.random() * 12, bounds);
+      });
+      let frame = 0;
+      const maxFrames = 360;
+      currentHistoryPile = { canvas: targetCanvas, context, bounds, letters: historyLetters, animating: true };
+
+      function drawHistoryFrame() {
+        context.clearRect(0, 0, bounds.width, bounds.height);
+        historyLetters.forEach(letter => letter.step());
+        solveHistoryPhysics(historyLetters.filter(letter => letter.life >= letter.delay));
+        if (frame > maxFrames) {
+          historyLetters.forEach(letter => {
+            if (letter.life >= letter.delay && !letter.settled) {
+              letter.y = letter.floorY() - letter.r;
+              letter.vx = 0;
+              letter.vy = 0;
+              letter.va = 0;
+              letter.settled = true;
+              letter.angle = Math.max(-1.05, Math.min(1.05, letter.angle));
+            }
+          });
+        }
+        historyLetters.forEach(letter => letter.draw(context));
+        frame += 1;
+        if (historyLetters.some(letter => letter.life < letter.delay || !letter.settled)) {
+          historyAnimationFrame = requestAnimationFrame(drawHistoryFrame);
+        } else {
+          if (currentHistoryPile && currentHistoryPile.canvas === targetCanvas) currentHistoryPile.animating = false;
+          historyAnimationFrame = null;
+        }
+      }
+
+      targetCanvas.addEventListener("pointerdown", event => {
+        const canvasRect = targetCanvas.getBoundingClientRect();
+        burstLetters(historyLetters, event.clientX - canvasRect.left, event.clientY - canvasRect.top, 5.2, 72);
+        if (!currentHistoryPile.animating) {
+          frame = 0;
+          currentHistoryPile.animating = true;
+          drawHistoryFrame();
+        }
+      });
+      targetCanvas.addEventListener("pointermove", event => {
+        if (!(event.buttons & 1)) return;
+        const now = performance.now();
+        if (now - lastPileBurst < 55) return;
+        lastPileBurst = now;
+        const canvasRect = targetCanvas.getBoundingClientRect();
+        burstLetters(historyLetters, event.clientX - canvasRect.left, event.clientY - canvasRect.top, 3.8, 58);
+        if (!currentHistoryPile.animating) {
+          frame = 0;
+          currentHistoryPile.animating = true;
+          drawHistoryFrame();
+        }
+      });
+
+      drawHistoryFrame();
+    }
+
+    function renderHistory() {
+      const groups = historyGroups();
+      const grid = document.querySelector("#historyGrid");
+      grid.innerHTML = "";
+      const allRecords = [...appData.completed];
+      if (allRecords.length) {
+        const totalCard = document.createElement("button");
+        const totalLetters = countLetters(allRecords);
+        totalCard.className = "history-card all-history-card";
+        totalCard.type = "button";
+        totalCard.style.color = seasonPalettes[resolveSeasonKey(backgroundMode)].accent;
+        totalCard.innerHTML = `<div class="history-head"><div class="history-month">これまで</div><div class="history-meta">${allRecords.length}件 / ${totalLetters.toLocaleString()}文字</div></div>`;
+        totalCard.appendChild(createPilePreview(allRecords));
+        totalCard.addEventListener("click", () => showHistoryDetail("all", allRecords, { allTime: true }));
+        grid.appendChild(totalCard);
+      }
+      Object.entries(groups).sort((a, b) => b[0].localeCompare(a[0])).forEach(([month, records]) => {
+        const card = document.createElement("button");
+        card.className = "history-card"; card.type = "button";
+        card.style.color = monthPalette(month).accent;
+        const letters = countLetters(records);
+        card.innerHTML = `<div class="history-head"><div class="history-month">${month}</div><div class="history-meta">${records.length}件 / ${letters}文字</div></div>`;
+        card.appendChild(createPilePreview(records));
+        card.addEventListener("click", () => showHistoryDetail(month, records));
+        grid.appendChild(card);
+      });
+    }
+    function showHistoryDetail(month, records, options = {}) {
+      currentHistoryMonth = options.allTime ? "__all__" : month;
+      document.querySelector("#historyIndex").hidden = true;
+      document.querySelector("#historyDetail").hidden = false;
+      historyPanel.classList.add("locked");
+      const card = document.querySelector("#detailCard");
+      const letters = countLetters(records);
+      const palette = options.allTime ? seasonPalettes[resolveSeasonKey(backgroundMode)] : monthPalette(month);
+      applyBackgroundStyles(palette);
+      card.style.color = palette.accent;
+      const title = options.allTime ? "これまで" : `${month.replace(".", "年")}月`;
+      const heading = options.allTime ? "積み重なった完了タスク" : "月の完了タスク";
+      const totalStat = options.allTime ? `<div class="all-time-stat"><div><span>集まった文字</span><strong>${letters.toLocaleString()}</strong></div><span class="unit">文字</span></div>` : "";
+      card.innerHTML = `<div class="month-head"><button class="icon-button" type="button" id="detailBackButton">‹</button><div class="month-title">${title}</div><button class="icon-button" type="button">⌘</button></div><div class="detail-head"><div class="detail-month">${heading}</div><div class="detail-meta">${records.length}件 / ${letters.toLocaleString()}文字</div></div>${totalStat}`;
+      card.querySelector("#detailBackButton").addEventListener("click", () => historyBack.click());
+      const pile = createPilePreview(records, "detail-pile-letter", palette);
+      const scroll = document.createElement("div");
+      scroll.className = "detail-scroll";
+      const list = document.createElement("div");
+      list.className = "detail-list";
+      [...records].sort((a, b) => a.date.localeCompare(b.date)).forEach(record => {
+        const row = document.createElement("div");
+        row.className = "detail-item";
+        row.innerHTML = `<time>${formatDate(record.date)}</time><span>${record.text}</span>`;
+        const restore = document.createElement("button");
+        restore.className = "restore-button";
+        restore.type = "button";
+        restore.textContent = "戻す";
+        restore.addEventListener("click", () => restoreCompleted(record));
+        row.appendChild(restore);
+        list.appendChild(row);
+      });
+      scroll.appendChild(list);
+      card.append(pile, scroll);
+    }
+    function restoreCompleted(record) {
+      appData.completed = appData.completed.filter(item => item !== record);
+      appData.tasks.push({
+        id: Date.now(),
+        text: record.text,
+        date: record.date || "",
+        created: Date.now()
+      });
+      completedCount = Math.max(0, completedCount - 1);
+      saveData();
+      renderTasks();
+      renderHistory();
+
+      const records = currentHistoryMonth === "__all__" ? [...appData.completed] : historyGroups()[currentHistoryMonth] || [];
+      if (records.length) {
+        if (currentHistoryMonth === "__all__") showHistoryDetail("all", records, { allTime: true });
+        else showHistoryDetail(currentHistoryMonth, records);
+      } else {
+        document.querySelector("#historyIndex").hidden = false;
+        document.querySelector("#historyDetail").hidden = true;
+        historyPanel.classList.remove("locked");
+        applySeasonVisuals();
+      }
+    }
+    document.querySelector("#historyBack").addEventListener("click", () => {
+      document.querySelector("#historyIndex").hidden = false;
+      document.querySelector("#historyDetail").hidden = true;
+      historyPanel.classList.remove("locked");
+      applySeasonVisuals();
+    });
+
+    function switchView(name) {
+      activeView = name;
+      Object.entries(views).forEach(([key, view]) => view.classList.toggle("active", key === name));
+      navButtons.forEach(button => button.classList.toggle("active", button.dataset.view === name));
+      addButton.style.display = name === "tasks" ? "block" : "none";
+      if (name !== "tasks") composer.classList.add("hidden");
+      if (name !== "tasks") undoToast.classList.remove("active");
+      if (name !== "history") {
+        document.querySelector("#historyIndex").hidden = false;
+        document.querySelector("#historyDetail").hidden = true;
+        historyPanel.classList.remove("locked");
+        applySeasonVisuals();
+      }
+    }
+    document.querySelector("#composer").addEventListener("submit", event => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      addTask(text, dateInput.value);
+      input.value = ""; dateInput.value = ""; composer.classList.add("hidden");
+    });
+    addButton.addEventListener("click", () => {
+      composer.classList.toggle("hidden");
+      if (!composer.classList.contains("hidden")) input.focus();
+    });
+    tasks.addEventListener("pointerdown", event => {
+      if (!isTaskPileZone(event)) return;
+      nudgeTaskPile(event, 4.4, 64);
+    });
+    tasks.addEventListener("pointermove", event => {
+      if (!(event.buttons & 1) || !isTaskPileZone(event)) return;
+      const now = performance.now();
+      if (now - lastTaskPileBurst < 58) return;
+      lastTaskPileBurst = now;
+      nudgeTaskPile(event, 2.7, 48);
+    });
+    navButtons.forEach(button => button.addEventListener("click", () => switchView(button.dataset.view)));
+    document.querySelectorAll(".switch").forEach(button => button.addEventListener("click", () => button.classList.toggle("on")));
+    function refreshTodayLabel() {
+      const dateLabel = document.querySelector("#todayLabel");
+      if (!dateLabel) return;
+      const now = new Date();
+      const weekday = ["日", "月", "火", "水", "木", "金", "土"][now.getDay()];
+      dateLabel.textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${weekday}曜日`;
+    }
+    function applyStoreStyleCopy() {
+      refreshTodayLabel();
+      input.placeholder = "新しいタスク";
+      document.querySelector("#undoToast span").textContent = "完了しました";
+      document.querySelector("#undoButton").textContent = "取り消し";
+      document.querySelector("#editCancel").textContent = "閉じる";
+      document.querySelector("#editDelete").textContent = "削除";
+      document.querySelector("#editSave").textContent = "保存";
+      document.querySelector("#editText").setAttribute("aria-label", "タスク本文");
+      document.querySelector("#editDate").setAttribute("aria-label", "日付");
+      document.querySelectorAll(".nav-button").forEach(button => {
+        const label = { tasks: "タスク", history: "履歴", settings: "設定" }[button.dataset.view];
+        button.setAttribute("aria-label", label);
+        button.querySelector("span").textContent = label;
+      });
+      completedCount = appData.completed.length;
+      const latestMonth = appData.completed.length > 0
+        ? (() => { const d = appData.completed.slice().sort((a,b) => b.completedAt.localeCompare(a.completedAt))[0].completedAt; return d.slice(0,7).replace('-','年') + '月'; })()
+        : "履歴がありません。";
+      document.querySelector(".settings-list").innerHTML = `
+        <div class="settings-section">表示</div>
+        <div class="setting-row"><div><strong>季節の色合い</strong><span id="seasonCopy">春は若葉、夏は青緑、秋は朱、冬は灰青に切り替える</span></div><select class="value-select" id="seasonMode"><option value="auto">自動</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select></div>
+        <div class="setting-row"><div><strong>今月の背景</strong><span id="backgroundCopy">紙色と葉影の濃さを季節に合わせる</span></div><select class="value-select" id="backgroundMode"><option value="auto">自動</option><option value="spring">若葉</option><option value="summer">涼風</option><option value="autumn">実り</option><option value="winter">雪紙</option></select></div>
+        <div class="setting-row"><div><strong>文字のサイズ</strong><span>長いタスクの見え方を調整</span></div><select class="value-select" id="letterSize"><option value="small">小</option><option value="standard">標準</option><option value="large">大</option></select></div>
+        <div class="setting-row"><div><strong>積もり方</strong><span>文字の落下と衝突の強さ</span></div><select class="value-select" id="pileMode"><option value="quiet">控えめ</option><option value="natural">自然</option><option value="lively">にぎやか</option></select></div>
+
+        <div class="settings-section">履歴</div>
+        <div class="setting-row"><div><strong>月ごとに保存</strong><span>完了済みだけ履歴へ保存。未完了は翌月へ持ち越し</span></div><button class="switch on" type="button"></button></div>
+        <div class="setting-row"><div><strong>月の切り替え日</strong><span>履歴として保存する締め日</span></div><select class="value-select"><option>1日</option><option>25日</option><option selected>月末</option></select></div>
+        <div class="setting-row"><div><strong>未完了タスクの扱い</strong><span>月が変わってもタスク画面に残す</span></div><div class="value-pill">持ち越し</div></div>
+        <div class="setting-row"><div><strong>月別の記録</strong><span>タップして詳細を表示</span></div><div class="value-pill">${latestMonth}まで</div></div>
+
+        <div class="settings-section">リマインド</div>
+        <div class="setting-row" id="reminderManage"><div><strong>リマインド付きタスク</strong><span>毎日・毎週・毎月・曜日指定・日指定で自動登録</span></div><div class="value-pill">管理</div></div>
+
+        <div class="settings-section">データ</div>
+        <div class="setting-row"><div><strong>ローカル保存について</strong><span>データはすべて端末内に保存。サーバー送信なし</span></div><div class="value-pill">端末内</div></div>
+        <div class="setting-row" id="backupExportRow"><div><strong>バックアップ</strong><span>データをJSONファイルに保存する</span></div><div class="value-pill">書き出し</div></div>
+        <div class="setting-row" id="backupImportRow"><div><strong>データのインポート</strong><span>バックアップから復元</span></div><div class="value-pill">復元</div></div>
+
+        <div class="settings-section">このアプリについて</div>
+        <div class="setting-row" id="privacyRow"><div><strong>プライバシーポリシー</strong><span>データの取り扱いについて</span></div><div class="value-pill">確認</div></div>
+        <div class="setting-row"><div><strong>バージョン</strong><span>できた！ for Android</span></div><div class="value-pill">1.0.0</div></div>
+      `;
+      bindSeasonSettings();
+      document.querySelectorAll(".switch").forEach(button => button.addEventListener("click", () => button.classList.toggle("on")));
+      bindDataSettings();
+      applySeasonVisuals({ recolor: true });
+    }
+    function updateSeasonSettingLabels() {
+      const seasonSelect = document.querySelector("#seasonMode");
+      const backgroundSelect = document.querySelector("#backgroundMode");
+      const letterSizeSelect = document.querySelector("#letterSize");
+      const pileModeSelect = document.querySelector("#pileMode");
+      const seasonCopy = document.querySelector("#seasonCopy");
+      const backgroundCopy = document.querySelector("#backgroundCopy");
+      if (seasonSelect) seasonSelect.value = seasonMode;
+      if (backgroundSelect) backgroundSelect.value = backgroundMode;
+      if (letterSizeSelect) letterSizeSelect.value = letterSizeMode;
+      if (pileModeSelect) pileModeSelect.value = pileModeSetting;
+      if (seasonCopy) {
+        const active = seasonPalettes[resolveSeasonKey(seasonMode)];
+        seasonCopy.textContent = `完了文字は${active.label}の配色で積もります`;
+      }
+      if (backgroundCopy) {
+        const active = seasonPalettes[resolveSeasonKey(backgroundMode)];
+        backgroundCopy.textContent = `背景は${active.label}の紙色と葉影です`;
+      }
+    }
+    function bindSeasonSettings() {
+      const seasonSelect = document.querySelector("#seasonMode");
+      const backgroundSelect = document.querySelector("#backgroundMode");
+      const letterSizeSelect = document.querySelector("#letterSize");
+      const pileModeSelect = document.querySelector("#pileMode");
+      seasonSelect?.addEventListener("change", event => {
+        seasonMode = event.target.value;
+        localStorage.setItem("tsumiSeasonMode", seasonMode);
+        if (backgroundMode === "auto") backgroundMode = "auto";
+        applySeasonVisuals({ recolor: true });
+      });
+      backgroundSelect?.addEventListener("change", event => {
+        backgroundMode = event.target.value;
+        localStorage.setItem("tsumiBackgroundMode", backgroundMode);
+        applySeasonVisuals();
+      });
+      letterSizeSelect?.addEventListener("change", event => {
+        letterSizeMode = event.target.value;
+        localStorage.setItem("tsumiLetterSize", letterSizeMode);
+        renderHistory();
+      });
+      pileModeSelect?.addEventListener("change", event => {
+        pileModeSetting = event.target.value;
+        localStorage.setItem("tsumiPileMode", pileModeSetting);
+      });
+      updateSeasonSettingLabels();
+    }
+    function bindDataSettings() {
+      const rows = Array.from(document.querySelectorAll(".settings-list .setting-row"));
+      const archiveSwitch = rows[4]?.querySelector(".switch");
+      const cutoffSelect = rows[5]?.querySelector("select");
+      const monthlyRecordRow = rows[7];
+      const reminderManageRow = document.querySelector("#reminderManage");
+      const exportButton = document.querySelector("#backupExportRow .value-pill");
+      const importButton = document.querySelector("#backupImportRow .value-pill");
+      archiveSwitch?.classList.toggle("on", monthlyArchiveEnabled);
+      archiveSwitch?.addEventListener("click", () => {
+        monthlyArchiveEnabled = archiveSwitch.classList.contains("on");
+        localStorage.setItem("tsumiMonthlyArchive", monthlyArchiveEnabled ? "on" : "off");
+        renderHistory();
+      });
+      if (cutoffSelect) {
+        const cutoffLabel = { "1": "1日", "25": "25日", end: "月末" }[monthCutoffMode] || "月末";
+        Array.from(cutoffSelect.options).forEach(option => { option.selected = option.textContent === cutoffLabel; });
+        cutoffSelect.addEventListener("change", () => {
+          const text = cutoffSelect.selectedOptions[0]?.textContent || "月末";
+          monthCutoffMode = text.includes("25") ? "25" : text.includes("1") ? "1" : "end";
+          localStorage.setItem("tsumiMonthCutoff", monthCutoffMode);
+          renderHistory();
+        });
+      }
+      exportButton?.addEventListener("click", downloadBackup);
+      if (reminderManageRow) {
+        reminderManageRow.style.cursor = "pointer";
+        reminderManageRow.addEventListener("click", openReminderManager);
+      }
+      if (monthlyRecordRow) {
+        monthlyRecordRow.style.cursor = "pointer";
+        monthlyRecordRow.addEventListener("click", () => switchView("history"));
+      }
+      importButton?.addEventListener("click", () => {
+        const picker = document.createElement("input");
+        picker.type = "file";
+        picker.accept = "application/json,.json";
+        picker.addEventListener("change", () => importBackup(picker.files?.[0]));
+        picker.click();
+      });
+      const privacyRow = document.querySelector("#privacyRow");
+      if (privacyRow) {
+        privacyRow.style.cursor = "pointer";
+        privacyRow.addEventListener("click", () => {
+          window.open("https://home.kanana-studio.com/privacy.html", "_blank");
+        });
+      }
+    }
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") return;
+      refreshTodayLabel();
+      materializeReminders();
+      renderTasks();
+    });
+    applyStoreStyleCopy(); materializeReminders(); resize(); seedInitialPile(); renderTasks(); renderHistory(); animate();
+  </script>
+<script src="desktop.js"></script>
+</body>
+</html>
