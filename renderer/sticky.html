@@ -158,6 +158,43 @@
   const channel = new BroadcastChannel("tsumi-sync");
   const list = document.getElementById("list");
 
+  // --- 言語（本体の tsumiLang に追従） ---
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem("tsumiLang");
+      if (saved === "ja" || saved === "en") return saved;
+    } catch (_) {}
+    const nav = (navigator.language || "ja").toLowerCase();
+    return nav.startsWith("ja") ? "ja" : "en";
+  }
+  const STI = {
+    ja: {
+      title: "できた！ 付箋", openMain: "アプリ本体を開く", newSticky: "付箋を増やす",
+      pin: "常に手前に表示", close: "この付箋を閉じる", complete: "完了",
+      addPlaceholder: "タスクを追加", add: "追加",
+      groupToday: "今日", groupPlanned: "予定", allDone: "ぜんぶ できた！"
+    },
+    en: {
+      title: "Dekita! Sticky", openMain: "Open the main app", newSticky: "Add a sticky note",
+      pin: "Always on top", close: "Close this sticky", complete: "Done",
+      addPlaceholder: "Add a task", add: "Add",
+      groupToday: "Today", groupPlanned: "Planned", allDone: "All done!"
+    }
+  };
+  let lang = detectLang();
+  function s(k) { return (STI[lang] || STI.ja)[k]; }
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = s("title");
+    document.querySelector(".bar .title").textContent = s("title");
+    document.getElementById("btnMain").title = s("openMain");
+    document.getElementById("btnNew").title = s("newSticky");
+    document.getElementById("btnPin").title = s("pin");
+    document.getElementById("btnClose").title = s("close");
+    document.getElementById("input").placeholder = s("addPlaceholder");
+    document.querySelector('#adder button[type="submit"]').textContent = s("add");
+  }
+
   // --- 季節パレット（本体の設定 tsumiSeasonMode に追従・簡略版） ---
   const palettes = {
     spring: { accent: "#667a3d", paper: "#fffdf3", wash: "#eee7d7", line: "rgba(102,122,61,.18)", colors: ["#667a3d", "#9ba85c", "#c69a58", "#d77d65", "#4f8f75", "#b28a98"] },
@@ -216,10 +253,12 @@
 
   // --- 描画 ---
   function render() {
+    const nextLang = detectLang();
+    if (nextLang !== lang) { lang = nextLang; applyLang(); }
     applyPalette();
     const data = load();
     const today = todayKey();
-    const groups = [["今日", []], ["予定", []]];
+    const groups = [[s("groupToday"), []], [s("groupPlanned"), []]];
     data.tasks.forEach(task => {
       if (!task.date || task.date <= today) groups[0][1].push(task);
       else groups[1][1].push(task);
@@ -238,7 +277,7 @@
     if (!shown) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.textContent = "ぜんぶ できた！";
+      empty.textContent = s("allDone");
       list.appendChild(empty);
     }
   }
@@ -249,7 +288,7 @@
     const check = document.createElement("button");
     check.type = "button";
     check.className = "check";
-    check.title = "完了";
+    check.title = s("complete");
     check.addEventListener("click", () => complete(task, row));
     const text = document.createElement("span");
     text.className = "text";
@@ -312,6 +351,7 @@
     if (document.visibilityState === "visible") render();
   });
 
+  applyLang();
   refreshPin();
   render();
 })();

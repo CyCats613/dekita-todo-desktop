@@ -1,11 +1,10 @@
 {
   "name": "dekita-todo-desktop",
-  "version": "1.1.1",
+  "version": "1.2.2",
   "description": "できた！ - がんばりが見えるToDo（Windowsデスクトップ版・付箋対応）",
   "main": "main.js",
   "author": "Kanana Studio",
   "license": "MIT",
-  
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis"
@@ -32,7 +31,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
@@ -41,8 +42,18 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "artifactName": "DekitaTodo-Setup-${version}.exe",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
       "shortcutName": "できた！ ToDo",
-      "uninstallDisplayName": "できた！ ToDo（デスクトップ版）"
+      "uninstallDisplayName": "できた！ ToDo（デスクトップ版）",
+      "unicode": true,
+      "multiLanguageInstaller": true,
+      "displayLanguageSelector": true,
+      "installerLanguages": [
+        "ja_JP",
+        "en_US"
+      ]
     }
   }
 }

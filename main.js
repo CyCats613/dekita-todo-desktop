@@ -5,9 +5,51 @@ const path = require("path");
 const fs = require("fs");
 
 const SMOKE = !!process.env.DEKITA_SMOKE;
+// OSのログイン項目から起動された場合、setLoginItemSettings で付与した引数が渡る
+const OPENED_AT_LOGIN = process.argv.includes("--opened-at-login");
 let mainWin = null;
 let tray = null;
 const stickyWins = new Set();
+
+// --- 言語（本体UIの tsumiLang に追従。レンダラーから set-lang で通知される） ---
+const L = {
+  ja: {
+    mainTitle: "できた！",
+    stickyTitle: "できた！ 付箋",
+    trayTip: "できた！ - がんばりが見えるToDo",
+    openApp: "できた！を開く",
+    openSticky: "付箋を開く",
+    autoLaunch: "Windows起動時に起動",
+    quit: "終了",
+    trayHintTitle: "できた！ はトレイで動いています",
+    trayHintBody: "ウィンドウを閉じても常駐します。完全に終了するには、タスクトレイのアイコンを右クリック →「終了」を選んでください。"
+  },
+  en: {
+    mainTitle: "Dekita!",
+    stickyTitle: "Dekita! Sticky",
+    trayTip: "Dekita! - ToDo That Shows Your Effort",
+    openApp: "Open Dekita!",
+    openSticky: "Open sticky note",
+    autoLaunch: "Launch at Windows startup",
+    quit: "Quit",
+    trayHintTitle: "Dekita! is still running in the tray",
+    trayHintBody: "Closing the window keeps it running. To quit completely, right-click the tray icon and choose \"Quit\"."
+  }
+};
+let currentLang = "ja";
+function tr(k) { return (L[currentLang] || L.ja)[k]; }
+
+// --- ログイン時自動起動 ---
+function getAutoLaunch() {
+  return app.getLoginItemSettings().openAtLogin;
+}
+function setAutoLaunch(enabled) {
+  app.setLoginItemSettings({
+    openAtLogin: !!enabled,
+    // Windows: ログイン起動時にこの引数付きで実行される → トレイ常駐（非表示）で起動する目印
+    args: ["--opened-at-login"]
+  });
+}
 
 function statePath() {
   return path.join(app.getPath("userData"), "window-state.json");
@@ -21,6 +63,8 @@ function loadState() {
 }
 function saveState() {
   const state = {
+    lang: currentLang,
+    trayHintCount,
     main: mainWin && !mainWin.isDestroyed() ? mainWin.getBounds() : (lastState.main || null),
     stickies: [...stickyWins].filter(w => !w.isDestroyed()).map(w => ({
       bounds: w.getBounds(),
@@ -30,6 +74,24 @@ function saveState() {
   try { fs.writeFileSync(statePath(), JSON.stringify(state)); } catch (_) {}
 }
 let lastState = {};
+// トレイ常駐に気付かず「終了したつもり」になるのを防ぐ通知。
+// 1回の起動につき最大1度、通算3回まで出したら以後は黙る。
+let trayHintCount = 0;
+let trayHintShownThisRun = false;
+function maybeShowTrayHint() {
+  if (SMOKE || trayHintShownThisRun || trayHintCount >= 3) return;
+  if (!tray || tray.isDestroyed()) return;
+  trayHintShownThisRun = true;
+  trayHintCount += 1;
+  try {
+    tray.displayBalloon({
+      title: tr("trayHintTitle"),
+      content: tr("trayHintBody"),
+      icon: path.join(__dirname, "build", "icon.ico")
+    });
+  } catch (_) {}
+  saveState();
+}
 
 function clampToScreen(bounds, defW, defH) {
   if (!bounds) return { width: defW, height: defH };
@@ -42,13 +104,14 @@ function clampToScreen(bounds, defW, defH) {
   };
 }
 
-function createMain() {
+function createMain({ show = true } = {}) {
   const b = clampToScreen(lastState.main, 440, 860);
   mainWin = new BrowserWindow({
     ...b,
+    show,
     minWidth: 360,
     minHeight: 560,
-    title: "できた！",
+    title: tr("mainTitle"),
     icon: path.join(__dirname, "build", "icon.ico"),
     autoHideMenuBar: true,
     backgroundColor: "#fbfff8",
@@ -82,7 +145,7 @@ function createSticky(saved) {
     frame: false,
     alwaysOnTop: saved ? saved.pinned !== false : true,
     skipTaskbar: false,
-    title: "できた！ 付箋",
+    title: tr("stickyTitle"),
     icon: path.join(__dirname, "build", "icon.ico"),
     backgroundColor: "#00000000",
     transparent: false,
@@ -114,6 +177,20 @@ ipcMain.handle("sticky-is-pinned", event => {
   const win = BrowserWindow.fromWebContents(event.sender);
   return win ? win.isAlwaysOnTop() : false;
 });
+ipcMain.handle("get-auto-launch", () => getAutoLaunch());
+ipcMain.on("set-auto-launch", (event, value) => {
+  setAutoLaunch(value);
+  rebuildTray();
+});
+ipcMain.on("set-lang", (event, lang) => {
+  if (lang !== "ja" && lang !== "en") return;
+  if (lang === currentLang) return;
+  currentLang = lang;
+  rebuildTray();
+  if (mainWin && !mainWin.isDestroyed()) mainWin.setTitle(tr("mainTitle"));
+  stickyWins.forEach(w => { if (!w.isDestroyed()) w.setTitle(tr("stickyTitle")); });
+  saveState();
+});
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -123,8 +200,14 @@ if (!gotLock) {
 
   app.whenReady().then(() => {
     lastState = loadState();
+    trayHintCount = Number(lastState.trayHintCount) || 0;
+    // 言語: 保存済み → 無ければ OS ロケール
+    currentLang = (lastState.lang === "ja" || lastState.lang === "en")
+      ? lastState.lang
+      : (String(app.getLocale() || "").toLowerCase().startsWith("ja") ? "ja" : "en");
     createTray();
-    createMain();
+    // ログイン起動時はトレイ常駐（ウィンドウ非表示）で立ち上げる
+    createMain({ show: !OPENED_AT_LOGIN });
     // 前回開いていた付箋を復元
     (lastState.stickies || []).forEach(s => createSticky(s));
 
@@ -141,35 +224,40 @@ function showMain() {
     createMain();
   }
 }
+function rebuildTray() {
+  if (!tray || tray.isDestroyed()) return;
+  tray.setToolTip(tr("trayTip"));
+  tray.setContextMenu(Menu.buildFromTemplate([
+    { label: tr("openApp"), click: showMain },
+    { label: tr("openSticky"), click: () => createSticky() },
+    { type: "separator" },
+    {
+      label: tr("autoLaunch"),
+      type: "checkbox",
+      checked: getAutoLaunch(),
+      click: item => {
+        setAutoLaunch(item.checked);
+        rebuildTray();
+      }
+    },
+    { type: "separator" },
+    { label: tr("quit"), click: () => app.quit() }
+  ]));
+}
 function createTray() {
   tray = new Tray(path.join(__dirname, "build", "icon.ico"));
-  tray.setToolTip("できた！ - がんばりが見えるToDo");
-  const rebuild = () => {
-    tray.setContextMenu(Menu.buildFromTemplate([
-      { label: "できた！を開く", click: showMain },
-      { label: "付箋を開く", click: () => createSticky() },
-      { type: "separator" },
-      {
-        label: "Windows起動時に起動",
-        type: "checkbox",
-        checked: app.getLoginItemSettings().openAtLogin,
-        click: item => {
-          app.setLoginItemSettings({ openAtLogin: item.checked });
-          rebuild();
-        }
-      },
-      { type: "separator" },
-      { label: "終了", click: () => app.quit() }
-    ]));
-  };
-  rebuild();
+  rebuildTray();
   tray.on("click", showMain);
   tray.on("double-click", showMain);
 }
 
 app.on("before-quit", saveState);
 // トレイ常駐: 全ウィンドウを閉じてもアプリは生存（終了はトレイメニューから）
-app.on("window-all-closed", () => { if (SMOKE) app.quit(); });
+app.on("window-all-closed", () => {
+  if (SMOKE) { app.quit(); return; }
+  // 「閉じた＝終了した」と誤解されるのはここ。トレイで生きていることを知らせる。
+  maybeShowTrayHint();
+});
 
 // --- 起動スモークテスト（DEKITA_SMOKE=1）: 各ウィンドウをキャプチャして終了 ---
 async function runSmoke() {

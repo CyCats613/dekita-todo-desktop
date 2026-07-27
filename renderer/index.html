@@ -933,6 +933,129 @@
     let monthlyArchiveEnabled = localStorage.getItem("tsumiMonthlyArchive") !== "off";
     let monthCutoffMode = localStorage.getItem("tsumiMonthCutoff") || "end";
 
+    /* ===== 多言語対応（i18n） ===== */
+    const SUPPORTED_LANGS = ["ja", "en"];
+    function detectLang() {
+      const saved = localStorage.getItem("tsumiLang");
+      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      const nav = (navigator.language || navigator.userLanguage || "ja").toLowerCase();
+      return nav.startsWith("ja") ? "ja" : "en";
+    }
+    let LANG = detectLang();
+    try { document.documentElement.lang = LANG; } catch (_) {}
+
+    const WEEKDAYS = {
+      ja: ["日", "月", "火", "水", "木", "金", "土"],
+      en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    };
+    const WEEKDAYS_LONG_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const MONTHS_SHORT_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const SEASON_LABELS = {
+      spring: { ja: "若葉", en: "Fresh green" },
+      summer: { ja: "涼風", en: "Cool breeze" },
+      autumn: { ja: "実り", en: "Harvest" },
+      winter: { ja: "雪紙", en: "Snow paper" }
+    };
+    const SEASON_NAMES = {
+      spring: { ja: "春", en: "Spring" },
+      summer: { ja: "夏", en: "Summer" },
+      autumn: { ja: "秋", en: "Autumn" },
+      winter: { ja: "冬", en: "Winter" }
+    };
+    function seasonLabel(key) { const s = SEASON_LABELS[key]; return s ? (s[LANG] || s.ja) : key; }
+    function seasonName(key) { const s = SEASON_NAMES[key]; return s ? (s[LANG] || s.ja) : key; }
+
+    const T = {
+      ja: {
+        appTitle: "できた！", today: "今日", newTask: "新しいタスク", add: "追加", date: "日付",
+        history: "履歴", settings: "設定", tasksNav: "タスク", back: "戻る",
+        doneToast: "完了しました", undo: "取り消し", close: "閉じる", delete: "削除", save: "保存",
+        taskBody: "タスク本文", addNewTask: "新しいタスクを追加",
+        groupToday: "今日", groupPlanned: "予定", groupAnytime: "いつでも",
+        reminderTitle: "リマインド付きタスク", reminderPlaceholder: "自動で追加するタスク",
+        repeatAria: "繰り返し", dayAria: "日指定",
+        rDaily: "毎日", rWeekly: "毎週", rMonthly: "毎月", rWeekdays: "曜日指定", rMonthday: "日指定",
+        monthStart: "月初", monthEnd: "月末",
+        remove: "解除", restore: "戻す", manage: "管理",
+        noReminders: "登録なし", noRemindersDesc: "リマインドを追加すると、該当日にタスクへ自動登録されます",
+        allTime: "これまで", noHistory: "履歴がありません。",
+        allHeading: "積み重なった完了タスク", monthHeading: "月の完了タスク",
+        lettersCollected: "集まった文字", lettersUnit: "文字",
+        secDisplay: "表示", secHistory: "履歴", secReminder: "リマインド", secData: "データ", secAbout: "このアプリについて", secLanguage: "言語",
+        seasonColorTitle: "季節の色合い", bgTitle: "今月の背景",
+        letterSizeTitle: "文字のサイズ", letterSizeDesc: "長いタスクの見え方を調整",
+        sizeSmall: "小", sizeStd: "標準", sizeLarge: "大",
+        pileTitle: "積もり方", pileDesc: "文字の落下と衝突の強さ", pileQuiet: "控えめ", pileNatural: "自然", pileLively: "にぎやか",
+        autoLabel: "自動",
+        monthlySaveTitle: "月ごとに保存", monthlySaveDesc: "完了済みだけ履歴へ保存。未完了は翌月へ持ち越し",
+        cutoffTitle: "月の切り替え日", cutoffDesc: "履歴として保存する締め日", cutoff1: "1日", cutoff25: "25日", cutoffEnd: "月末",
+        unfinishedTitle: "未完了タスクの扱い", unfinishedDesc: "月が変わってもタスク画面に残す", carryOver: "持ち越し",
+        monthlyRecTitle: "月別の記録", monthlyRecDesc: "タップして詳細を表示",
+        reminderDesc: "毎日・毎週・毎月・曜日指定・日指定で自動登録",
+        localTitle: "ローカル保存について", localDesc: "データはすべて端末内に保存。サーバー送信なし", onDevice: "端末内",
+        backupTitle: "バックアップ", backupDesc: "データをJSONファイルに保存する", exportPill: "書き出し",
+        importTitle: "データのインポート", importDesc: "バックアップから復元", restorePill: "復元",
+        privacyTitle: "プライバシーポリシー", privacyDesc: "データの取り扱いについて", view: "確認",
+        versionTitle: "バージョン", versionDesc: "できた！ for Android",
+        langTitle: "言語", langDesc: "アプリの表示言語"
+      },
+      en: {
+        appTitle: "Dekita!", today: "Today", newTask: "New task", add: "Add", date: "Date",
+        history: "History", settings: "Settings", tasksNav: "Tasks", back: "Back",
+        doneToast: "Done!", undo: "Undo", close: "Close", delete: "Delete", save: "Save",
+        taskBody: "Task text", addNewTask: "Add a new task",
+        groupToday: "Today", groupPlanned: "Planned", groupAnytime: "Anytime",
+        reminderTitle: "Recurring tasks", reminderPlaceholder: "Task to add automatically",
+        repeatAria: "Repeat", dayAria: "Day of month",
+        rDaily: "Daily", rWeekly: "Weekly", rMonthly: "Monthly", rWeekdays: "By weekday", rMonthday: "By date",
+        monthStart: "1st", monthEnd: "Last day",
+        remove: "Remove", restore: "Restore", manage: "Manage",
+        noReminders: "No reminders", noRemindersDesc: "Added reminders create a task automatically on their day",
+        allTime: "All time", noHistory: "No history yet.",
+        allHeading: "All completed tasks", monthHeading: "Completed this month",
+        lettersCollected: "Letters collected", lettersUnit: "letters",
+        secDisplay: "Display", secHistory: "History", secReminder: "Reminders", secData: "Data", secAbout: "About", secLanguage: "Language",
+        seasonColorTitle: "Seasonal colors", bgTitle: "Background",
+        letterSizeTitle: "Letter size", letterSizeDesc: "Adjust how long tasks look",
+        sizeSmall: "Small", sizeStd: "Medium", sizeLarge: "Large",
+        pileTitle: "Pile motion", pileDesc: "Fall & collision strength", pileQuiet: "Gentle", pileNatural: "Natural", pileLively: "Lively",
+        autoLabel: "Auto",
+        monthlySaveTitle: "Save monthly", monthlySaveDesc: "Archive completed only; carry over unfinished",
+        cutoffTitle: "Month cutoff day", cutoffDesc: "Closing day for archiving", cutoff1: "Day 1", cutoff25: "Day 25", cutoffEnd: "Last day",
+        unfinishedTitle: "Unfinished tasks", unfinishedDesc: "Keep them on the task screen", carryOver: "Carry over",
+        monthlyRecTitle: "Monthly records", monthlyRecDesc: "Tap to view details",
+        reminderDesc: "Auto-add daily, weekly, monthly, by weekday or by date",
+        localTitle: "Local storage", localDesc: "All data stays on device. Nothing is sent", onDevice: "On device",
+        backupTitle: "Backup", backupDesc: "Save your data as a JSON file", exportPill: "Export",
+        importTitle: "Import data", importDesc: "Restore from a backup", restorePill: "Restore",
+        privacyTitle: "Privacy policy", privacyDesc: "How your data is handled", view: "View",
+        versionTitle: "Version", versionDesc: "Dekita! for Android",
+        langTitle: "Language", langDesc: "App display language"
+      }
+    };
+    function t(k) { const tb = T[LANG] || T.ja; return tb[k] != null ? tb[k] : (T.ja[k] != null ? T.ja[k] : k); }
+    function metaCount(n, letters) {
+      const l = Number(letters).toLocaleString();
+      if (LANG === "ja") return `${n}件 / ${l}文字`;
+      return `${n} ${n === 1 ? "task" : "tasks"} / ${l} ${Number(letters) === 1 ? "letter" : "letters"}`;
+    }
+    function monthCardTitle(monthDot) {
+      const [y, m] = monthDot.split(".");
+      return LANG === "ja" ? `${y}年${Number(m)}月` : `${MONTHS_SHORT_EN[Number(m) - 1]} ${y}`;
+    }
+    function latestMonthPill() {
+      if (!appData.completed.length) return t("noHistory");
+      const d = appData.completed.slice().sort((a, b) => b.completedAt.localeCompare(a.completedAt))[0].completedAt;
+      const y = d.slice(0, 4), m = Number(d.slice(5, 7));
+      const label = LANG === "ja" ? `${y}年${m}月` : `${MONTHS_SHORT_EN[m - 1]} ${y}`;
+      return LANG === "ja" ? `${label}まで` : `Up to ${label}`;
+    }
+    function dayOfMonthLabel(n) { return LANG === "ja" ? `${n}日` : `Day ${n}`; }
+    function setOptionTexts(select, map) {
+      if (!select) return;
+      Array.from(select.options).forEach(o => { if (map[o.value] != null) o.textContent = map[o.value]; });
+    }
+
     function loadData() {
       try {
         // Android ネイティブブリッジを優先（ウィジェット共有データ）
@@ -961,6 +1084,7 @@
       const payload = JSON.stringify({
         version: 1,
         savedAt: new Date().toISOString(),
+        lang: LANG,
         tasks: appData.tasks,
         completed: appData.completed,
         reminders: appData.reminders || []
@@ -1347,13 +1471,21 @@
       return false;
     }
     function reminderLabel(reminder) {
-      const names = ["日", "月", "火", "水", "木", "金", "土"];
-      if (reminder.type === "daily") return "毎日";
-      if (reminder.type === "weekly") return "毎週 月曜";
-      if (reminder.type === "monthly") return "毎月 月初";
-      if (reminder.type === "weekdays") return `曜日指定 ${(reminder.weekdays || []).map(day => names[Number(day)]).join("・") || "未選択"}`;
-      if (reminder.type === "monthday") return reminder.day === "start" ? "日指定 月初" : reminder.day === "end" ? "日指定 月末" : `日指定 ${reminder.day}日`;
-      return "リマインド";
+      const names = WEEKDAYS[LANG] || WEEKDAYS.ja;
+      if (reminder.type === "daily") return t("rDaily");
+      if (reminder.type === "weekly") return LANG === "ja" ? "毎週 月曜" : "Weekly (Mon)";
+      if (reminder.type === "monthly") return LANG === "ja" ? "毎月 月初" : "Monthly (1st)";
+      if (reminder.type === "weekdays") {
+        const sel = (reminder.weekdays || []).map(day => names[Number(day)]).join(LANG === "ja" ? "・" : ", ");
+        const none = LANG === "ja" ? "未選択" : "None";
+        return LANG === "ja" ? `曜日指定 ${sel || none}` : `Weekdays: ${sel || none}`;
+      }
+      if (reminder.type === "monthday") {
+        if (reminder.day === "start") return LANG === "ja" ? "日指定 月初" : "Monthly (1st)";
+        if (reminder.day === "end") return LANG === "ja" ? "日指定 月末" : "Monthly (last day)";
+        return LANG === "ja" ? `日指定 ${reminder.day}日` : `Monthly (day ${reminder.day})`;
+      }
+      return LANG === "ja" ? "リマインド" : "Reminder";
     }
     function materializeReminders() {
       const today = todayKey();
@@ -1382,9 +1514,9 @@
     function groupedTasks() {
       const today = todayKey();
       return [
-        ["今日", appData.tasks.filter(t => t.date === today)],
-        ["予定", appData.tasks.filter(t => t.date && t.date !== today).sort((a, b) => a.date.localeCompare(b.date))],
-        ["いつでも", appData.tasks.filter(t => !t.date).sort((a, b) => b.created - a.created)]
+        [t("groupToday"), appData.tasks.filter(item => item.date === today)],
+        [t("groupPlanned"), appData.tasks.filter(item => item.date && item.date !== today).sort((a, b) => a.date.localeCompare(b.date))],
+        [t("groupAnytime"), appData.tasks.filter(item => !item.date).sort((a, b) => b.created - a.created)]
       ].filter(([, list]) => list.length);
     }
     function renderTasks() {
@@ -1400,7 +1532,7 @@
       li.className = "task";
       if (task.date && task.date < todayKey()) li.classList.add("overdue");
       const btn = document.createElement("button");
-      btn.className = "check"; btn.type = "button"; btn.setAttribute("aria-label", `${task.text}を完了`);
+      btn.className = "check"; btn.type = "button"; btn.setAttribute("aria-label", LANG === "ja" ? `${task.text}を完了` : `Complete ${task.text}`);
       const span = document.createElement("span");
       span.className = "task-text"; span.textContent = task.text;
       const time = document.createElement("time");
@@ -1480,7 +1612,7 @@
       if (!reminders.length) {
         const empty = document.createElement("div");
         empty.className = "reminder-item";
-        empty.innerHTML = "<div><strong>登録なし</strong><span>リマインドを追加すると、該当日にタスクへ自動登録されます</span></div>";
+        empty.innerHTML = `<div><strong>${t("noReminders")}</strong><span>${t("noRemindersDesc")}</span></div>`;
         reminderList.appendChild(empty);
         return;
       }
@@ -1491,7 +1623,7 @@
         const remove = document.createElement("button");
         remove.className = "reminder-remove";
         remove.type = "button";
-        remove.textContent = "解除";
+        remove.textContent = t("remove");
         remove.addEventListener("click", () => {
           appData.reminders = appData.reminders.filter(entry => entry.id !== reminder.id);
           saveData();
@@ -1687,7 +1819,7 @@
         totalCard.className = "history-card all-history-card";
         totalCard.type = "button";
         totalCard.style.color = seasonPalettes[resolveSeasonKey(backgroundMode)].accent;
-        totalCard.innerHTML = `<div class="history-head"><div class="history-month">これまで</div><div class="history-meta">${allRecords.length}件 / ${totalLetters.toLocaleString()}文字</div></div>`;
+        totalCard.innerHTML = `<div class="history-head"><div class="history-month">${t("allTime")}</div><div class="history-meta">${metaCount(allRecords.length, totalLetters)}</div></div>`;
         totalCard.appendChild(createPilePreview(allRecords));
         totalCard.addEventListener("click", () => showHistoryDetail("all", allRecords, { allTime: true }));
         grid.appendChild(totalCard);
@@ -1697,7 +1829,7 @@
         card.className = "history-card"; card.type = "button";
         card.style.color = monthPalette(month).accent;
         const letters = countLetters(records);
-        card.innerHTML = `<div class="history-head"><div class="history-month">${month}</div><div class="history-meta">${records.length}件 / ${letters}文字</div></div>`;
+        card.innerHTML = `<div class="history-head"><div class="history-month">${month}</div><div class="history-meta">${metaCount(records.length, letters)}</div></div>`;
         card.appendChild(createPilePreview(records));
         card.addEventListener("click", () => showHistoryDetail(month, records));
         grid.appendChild(card);
@@ -1713,10 +1845,10 @@
       const palette = options.allTime ? seasonPalettes[resolveSeasonKey(backgroundMode)] : monthPalette(month);
       applyBackgroundStyles(palette);
       card.style.color = palette.accent;
-      const title = options.allTime ? "これまで" : `${month.replace(".", "年")}月`;
-      const heading = options.allTime ? "積み重なった完了タスク" : "月の完了タスク";
-      const totalStat = options.allTime ? `<div class="all-time-stat"><div><span>集まった文字</span><strong>${letters.toLocaleString()}</strong></div><span class="unit">文字</span></div>` : "";
-      card.innerHTML = `<div class="month-head"><button class="icon-button" type="button" id="detailBackButton">‹</button><div class="month-title">${title}</div><button class="icon-button" type="button">⌘</button></div><div class="detail-head"><div class="detail-month">${heading}</div><div class="detail-meta">${records.length}件 / ${letters.toLocaleString()}文字</div></div>${totalStat}`;
+      const title = options.allTime ? t("allTime") : monthCardTitle(month);
+      const heading = options.allTime ? t("allHeading") : t("monthHeading");
+      const totalStat = options.allTime ? `<div class="all-time-stat"><div><span>${t("lettersCollected")}</span><strong>${letters.toLocaleString()}</strong></div><span class="unit">${t("lettersUnit")}</span></div>` : "";
+      card.innerHTML = `<div class="month-head"><button class="icon-button" type="button" id="detailBackButton">‹</button><div class="month-title">${title}</div><button class="icon-button" type="button">⌘</button></div><div class="detail-head"><div class="detail-month">${heading}</div><div class="detail-meta">${metaCount(records.length, letters)}</div></div>${totalStat}`;
       card.querySelector("#detailBackButton").addEventListener("click", () => historyBack.click());
       const pile = createPilePreview(records, "detail-pile-letter", palette);
       const scroll = document.createElement("div");
@@ -1730,7 +1862,7 @@
         const restore = document.createElement("button");
         restore.className = "restore-button";
         restore.type = "button";
-        restore.textContent = "戻す";
+        restore.textContent = t("restore");
         restore.addEventListener("click", () => restoreCompleted(record));
         row.appendChild(restore);
         list.appendChild(row);
@@ -1811,52 +1943,76 @@
       const dateLabel = document.querySelector("#todayLabel");
       if (!dateLabel) return;
       const now = new Date();
-      const weekday = ["日", "月", "火", "水", "木", "金", "土"][now.getDay()];
-      dateLabel.textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${weekday}曜日`;
+      if (LANG === "ja") {
+        const weekday = WEEKDAYS.ja[now.getDay()];
+        dateLabel.textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${weekday}曜日`;
+      } else {
+        dateLabel.textContent = `${WEEKDAYS_LONG_EN[now.getDay()]}, ${MONTHS_SHORT_EN[now.getMonth()]} ${now.getDate()}`;
+      }
     }
     function applyStoreStyleCopy() {
       refreshTodayLabel();
-      input.placeholder = "新しいタスク";
-      document.querySelector("#undoToast span").textContent = "完了しました";
-      document.querySelector("#undoButton").textContent = "取り消し";
-      document.querySelector("#editCancel").textContent = "閉じる";
-      document.querySelector("#editDelete").textContent = "削除";
-      document.querySelector("#editSave").textContent = "保存";
-      document.querySelector("#editText").setAttribute("aria-label", "タスク本文");
-      document.querySelector("#editDate").setAttribute("aria-label", "日付");
+      document.title = t("appTitle");
+      document.querySelector("#viewTasks .screen-title").textContent = t("today");
+      input.placeholder = t("newTask");
+      document.querySelector("#composer .composer-dot").setAttribute("aria-label", t("add"));
+      dateInput.setAttribute("aria-label", t("date"));
+      document.querySelector("#historyIndex .section-title").textContent = t("history");
+      document.querySelector("#viewSettings .section-title").textContent = t("settings");
+      document.querySelector("#historyBack").textContent = t("back");
+      addButton.setAttribute("aria-label", t("addNewTask"));
+      document.querySelector("#undoToast span").textContent = t("doneToast");
+      document.querySelector("#undoButton").textContent = t("undo");
+      document.querySelector("#editCancel").textContent = t("close");
+      document.querySelector("#editDelete").textContent = t("delete");
+      document.querySelector("#editSave").textContent = t("save");
+      document.querySelector("#editText").setAttribute("aria-label", t("taskBody"));
+      document.querySelector("#editDate").setAttribute("aria-label", t("date"));
+      // リマインドモーダル
+      document.querySelector("#reminderModal .reminder-head strong").textContent = t("reminderTitle");
+      document.querySelector("#reminderClose").setAttribute("aria-label", t("close"));
+      reminderText.placeholder = t("reminderPlaceholder");
+      reminderType.setAttribute("aria-label", t("repeatAria"));
+      reminderDay.setAttribute("aria-label", t("dayAria"));
+      document.querySelector(".reminder-submit").textContent = t("add");
+      setOptionTexts(reminderType, { daily: t("rDaily"), weekly: t("rWeekly"), monthly: t("rMonthly"), weekdays: t("rWeekdays"), monthday: t("rMonthday") });
+      setOptionTexts(reminderDay, { start: t("monthStart"), end: t("monthEnd"), "1": dayOfMonthLabel(1), "5": dayOfMonthLabel(5), "10": dayOfMonthLabel(10), "15": dayOfMonthLabel(15), "20": dayOfMonthLabel(20), "25": dayOfMonthLabel(25) });
+      reminderWeekdays.querySelectorAll("button").forEach(b => { b.textContent = (WEEKDAYS[LANG] || WEEKDAYS.ja)[Number(b.dataset.day)]; });
+      document.querySelector(".bottom-nav")?.setAttribute("aria-label", LANG === "ja" ? "画面切り替え" : "Switch view");
       document.querySelectorAll(".nav-button").forEach(button => {
-        const label = { tasks: "タスク", history: "履歴", settings: "設定" }[button.dataset.view];
+        const label = { tasks: t("tasksNav"), history: t("history"), settings: t("settings") }[button.dataset.view];
         button.setAttribute("aria-label", label);
         button.querySelector("span").textContent = label;
       });
       completedCount = appData.completed.length;
-      const latestMonth = appData.completed.length > 0
-        ? (() => { const d = appData.completed.slice().sort((a,b) => b.completedAt.localeCompare(a.completedAt))[0].completedAt; return d.slice(0,7).replace('-','年') + '月'; })()
-        : "履歴がありません。";
+      const latestMonth = latestMonthPill();
       document.querySelector(".settings-list").innerHTML = `
-        <div class="settings-section">表示</div>
-        <div class="setting-row"><div><strong>季節の色合い</strong><span id="seasonCopy">春は若葉、夏は青緑、秋は朱、冬は灰青に切り替える</span></div><select class="value-select" id="seasonMode"><option value="auto">自動</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select></div>
-        <div class="setting-row"><div><strong>今月の背景</strong><span id="backgroundCopy">紙色と葉影の濃さを季節に合わせる</span></div><select class="value-select" id="backgroundMode"><option value="auto">自動</option><option value="spring">若葉</option><option value="summer">涼風</option><option value="autumn">実り</option><option value="winter">雪紙</option></select></div>
-        <div class="setting-row"><div><strong>文字のサイズ</strong><span>長いタスクの見え方を調整</span></div><select class="value-select" id="letterSize"><option value="small">小</option><option value="standard">標準</option><option value="large">大</option></select></div>
-        <div class="setting-row"><div><strong>積もり方</strong><span>文字の落下と衝突の強さ</span></div><select class="value-select" id="pileMode"><option value="quiet">控えめ</option><option value="natural">自然</option><option value="lively">にぎやか</option></select></div>
+        <div class="settings-section">${t("secDisplay")}</div>
+        <div class="setting-row"><div><strong>${t("seasonColorTitle")}</strong><span id="seasonCopy"></span></div><select class="value-select" id="seasonMode"><option value="auto">${t("autoLabel")}</option><option value="spring">${seasonName("spring")}</option><option value="summer">${seasonName("summer")}</option><option value="autumn">${seasonName("autumn")}</option><option value="winter">${seasonName("winter")}</option></select></div>
+        <div class="setting-row"><div><strong>${t("bgTitle")}</strong><span id="backgroundCopy"></span></div><select class="value-select" id="backgroundMode"><option value="auto">${t("autoLabel")}</option><option value="spring">${seasonLabel("spring")}</option><option value="summer">${seasonLabel("summer")}</option><option value="autumn">${seasonLabel("autumn")}</option><option value="winter">${seasonLabel("winter")}</option></select></div>
+        <div class="setting-row"><div><strong>${t("letterSizeTitle")}</strong><span>${t("letterSizeDesc")}</span></div><select class="value-select" id="letterSize"><option value="small">${t("sizeSmall")}</option><option value="standard">${t("sizeStd")}</option><option value="large">${t("sizeLarge")}</option></select></div>
+        <div class="setting-row"><div><strong>${t("pileTitle")}</strong><span>${t("pileDesc")}</span></div><select class="value-select" id="pileMode"><option value="quiet">${t("pileQuiet")}</option><option value="natural">${t("pileNatural")}</option><option value="lively">${t("pileLively")}</option></select></div>
 
-        <div class="settings-section">履歴</div>
-        <div class="setting-row"><div><strong>月ごとに保存</strong><span>完了済みだけ履歴へ保存。未完了は翌月へ持ち越し</span></div><button class="switch on" type="button"></button></div>
-        <div class="setting-row"><div><strong>月の切り替え日</strong><span>履歴として保存する締め日</span></div><select class="value-select"><option>1日</option><option>25日</option><option selected>月末</option></select></div>
-        <div class="setting-row"><div><strong>未完了タスクの扱い</strong><span>月が変わってもタスク画面に残す</span></div><div class="value-pill">持ち越し</div></div>
-        <div class="setting-row"><div><strong>月別の記録</strong><span>タップして詳細を表示</span></div><div class="value-pill">${latestMonth}まで</div></div>
+        <div class="settings-section">${t("secHistory")}</div>
+        <div class="setting-row"><div><strong>${t("monthlySaveTitle")}</strong><span>${t("monthlySaveDesc")}</span></div><button class="switch on" id="archiveSwitch" type="button"></button></div>
+        <div class="setting-row"><div><strong>${t("cutoffTitle")}</strong><span>${t("cutoffDesc")}</span></div><select class="value-select" id="cutoffMode"><option value="1">${t("cutoff1")}</option><option value="25">${t("cutoff25")}</option><option value="end">${t("cutoffEnd")}</option></select></div>
+        <div class="setting-row"><div><strong>${t("unfinishedTitle")}</strong><span>${t("unfinishedDesc")}</span></div><div class="value-pill">${t("carryOver")}</div></div>
+        <div class="setting-row" id="monthlyRecordRow"><div><strong>${t("monthlyRecTitle")}</strong><span>${t("monthlyRecDesc")}</span></div><div class="value-pill">${latestMonth}</div></div>
 
-        <div class="settings-section">リマインド</div>
-        <div class="setting-row" id="reminderManage"><div><strong>リマインド付きタスク</strong><span>毎日・毎週・毎月・曜日指定・日指定で自動登録</span></div><div class="value-pill">管理</div></div>
+        <div class="settings-section">${t("secReminder")}</div>
+        <div class="setting-row" id="reminderManage"><div><strong>${t("reminderTitle")}</strong><span>${t("reminderDesc")}</span></div><div class="value-pill">${t("manage")}</div></div>
 
-        <div class="settings-section">データ</div>
-        <div class="setting-row"><div><strong>ローカル保存について</strong><span>データはすべて端末内に保存。サーバー送信なし</span></div><div class="value-pill">端末内</div></div>
-        <div class="setting-row" id="backupExportRow"><div><strong>バックアップ</strong><span>データをJSONファイルに保存する</span></div><div class="value-pill">書き出し</div></div>
-        <div class="setting-row" id="backupImportRow"><div><strong>データのインポート</strong><span>バックアップから復元</span></div><div class="value-pill">復元</div></div>
+        <div class="settings-section">${t("secData")}</div>
+        <div class="setting-row"><div><strong>${t("localTitle")}</strong><span>${t("localDesc")}</span></div><div class="value-pill">${t("onDevice")}</div></div>
+        <div class="setting-row" id="backupExportRow"><div><strong>${t("backupTitle")}</strong><span>${t("backupDesc")}</span></div><div class="value-pill">${t("exportPill")}</div></div>
+        <div class="setting-row" id="backupImportRow"><div><strong>${t("importTitle")}</strong><span>${t("importDesc")}</span></div><div class="value-pill">${t("restorePill")}</div></div>
 
-        <div class="settings-section">このアプリについて</div>
-        <div class="setting-row" id="privacyRow"><div><strong>プライバシーポリシー</strong><span>データの取り扱いについて</span></div><div class="value-pill">確認</div></div>
-        <div class="setting-row"><div><strong>バージョン</strong><span>できた！ for Android</span></div><div class="value-pill">1.0.0</div></div>
+        <div class="settings-section">${t("secLanguage")}</div>
+        <div class="setting-row"><div><strong>${t("langTitle")}</strong><span>${t("langDesc")}</span></div><select class="value-select" id="langMode"><option value="ja">日本語</option><option value="en">English</option></select></div>
+
+        <div class="settings-section">${t("secAbout")}</div>
+        <div class="setting-row" id="privacyRow"><div><strong>${t("privacyTitle")}</strong><span>${t("privacyDesc")}</span></div><div class="value-pill">${t("view")}</div></div>
+        <div class="setting-row"><div><strong>${t("versionTitle")}</strong><span>${t("versionDesc")}</span></div><div class="value-pill">1.1.0</div></div>
       `;
       bindSeasonSettings();
       document.querySelectorAll(".switch").forEach(button => button.addEventListener("click", () => button.classList.toggle("on")));
@@ -1870,17 +2026,19 @@
       const pileModeSelect = document.querySelector("#pileMode");
       const seasonCopy = document.querySelector("#seasonCopy");
       const backgroundCopy = document.querySelector("#backgroundCopy");
+      const langSelect = document.querySelector("#langMode");
       if (seasonSelect) seasonSelect.value = seasonMode;
       if (backgroundSelect) backgroundSelect.value = backgroundMode;
       if (letterSizeSelect) letterSizeSelect.value = letterSizeMode;
       if (pileModeSelect) pileModeSelect.value = pileModeSetting;
+      if (langSelect) langSelect.value = LANG;
       if (seasonCopy) {
-        const active = seasonPalettes[resolveSeasonKey(seasonMode)];
-        seasonCopy.textContent = `完了文字は${active.label}の配色で積もります`;
+        const label = seasonLabel(resolveSeasonKey(seasonMode));
+        seasonCopy.textContent = LANG === "ja" ? `完了文字は${label}の配色で積もります` : `Completed letters pile in ${label} colors`;
       }
       if (backgroundCopy) {
-        const active = seasonPalettes[resolveSeasonKey(backgroundMode)];
-        backgroundCopy.textContent = `背景は${active.label}の紙色と葉影です`;
+        const label = seasonLabel(resolveSeasonKey(backgroundMode));
+        backgroundCopy.textContent = LANG === "ja" ? `背景は${label}の紙色と葉影です` : `Background: ${label} paper & leaf tones`;
       }
     }
     function bindSeasonSettings() {
@@ -1911,13 +2069,13 @@
       updateSeasonSettingLabels();
     }
     function bindDataSettings() {
-      const rows = Array.from(document.querySelectorAll(".settings-list .setting-row"));
-      const archiveSwitch = rows[4]?.querySelector(".switch");
-      const cutoffSelect = rows[5]?.querySelector("select");
-      const monthlyRecordRow = rows[7];
+      const archiveSwitch = document.querySelector("#archiveSwitch");
+      const cutoffSelect = document.querySelector("#cutoffMode");
+      const monthlyRecordRow = document.querySelector("#monthlyRecordRow");
       const reminderManageRow = document.querySelector("#reminderManage");
       const exportButton = document.querySelector("#backupExportRow .value-pill");
       const importButton = document.querySelector("#backupImportRow .value-pill");
+      const langSelect = document.querySelector("#langMode");
       archiveSwitch?.classList.toggle("on", monthlyArchiveEnabled);
       archiveSwitch?.addEventListener("click", () => {
         monthlyArchiveEnabled = archiveSwitch.classList.contains("on");
@@ -1925,13 +2083,20 @@
         renderHistory();
       });
       if (cutoffSelect) {
-        const cutoffLabel = { "1": "1日", "25": "25日", end: "月末" }[monthCutoffMode] || "月末";
-        Array.from(cutoffSelect.options).forEach(option => { option.selected = option.textContent === cutoffLabel; });
+        cutoffSelect.value = ["1", "25", "end"].includes(monthCutoffMode) ? monthCutoffMode : "end";
         cutoffSelect.addEventListener("change", () => {
-          const text = cutoffSelect.selectedOptions[0]?.textContent || "月末";
-          monthCutoffMode = text.includes("25") ? "25" : text.includes("1") ? "1" : "end";
+          monthCutoffMode = cutoffSelect.value;
           localStorage.setItem("tsumiMonthCutoff", monthCutoffMode);
           renderHistory();
+        });
+      }
+      if (langSelect) {
+        langSelect.value = LANG;
+        langSelect.addEventListener("change", () => {
+          const v = langSelect.value;
+          if (!SUPPORTED_LANGS.includes(v) || v === LANG) return;
+          localStorage.setItem("tsumiLang", v);
+          location.reload();
         });
       }
       exportButton?.addEventListener("click", downloadBackup);
@@ -1967,6 +2132,6 @@
     });
     applyStoreStyleCopy(); materializeReminders(); resize(); seedInitialPile(); renderTasks(); renderHistory(); animate();
   </script>
-<script src="desktop.js"></script>
+  <script src="desktop.js"></script>
 </body>
 </html>
