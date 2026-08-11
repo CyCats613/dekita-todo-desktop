@@ -996,7 +996,7 @@
         backupTitle: "バックアップ", backupDesc: "データをJSONファイルに保存する", exportPill: "書き出し",
         importTitle: "データのインポート", importDesc: "バックアップから復元", restorePill: "復元",
         privacyTitle: "プライバシーポリシー", privacyDesc: "データの取り扱いについて", view: "確認",
-        versionTitle: "バージョン", versionDesc: "できた！ for Android",
+        versionTitle: "バージョン", versionDesc: "できた！ for Windows",
         langTitle: "言語", langDesc: "アプリの表示言語"
       },
       en: {
@@ -1029,7 +1029,7 @@
         backupTitle: "Backup", backupDesc: "Save your data as a JSON file", exportPill: "Export",
         importTitle: "Import data", importDesc: "Restore from a backup", restorePill: "Restore",
         privacyTitle: "Privacy policy", privacyDesc: "How your data is handled", view: "View",
-        versionTitle: "Version", versionDesc: "Dekita! for Android",
+        versionTitle: "Version", versionDesc: "Dekita! for Windows",
         langTitle: "Language", langDesc: "App display language"
       }
     };
@@ -1056,29 +1056,50 @@
       Array.from(select.options).forEach(o => { if (map[o.value] != null) o.textContent = map[o.value]; });
     }
 
-    function loadData() {
+    function parseStore(raw) {
       try {
-        // Android ネイティブブリッジを優先（ウィジェット共有データ）
-        if (window.TsumiStore) {
-          const native = window.TsumiStore.load();
-          if (native) {
-            const saved = JSON.parse(native);
-            if (Array.isArray(saved.tasks) && Array.isArray(saved.completed)) {
-              appData.tasks = saved.tasks;
-              appData.completed = saved.completed;
-              appData.reminders = Array.isArray(saved.reminders) ? saved.reminders : [];
-              hasStoredData = true;
-              return;
-            }
-          }
-        }
-        const saved = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
-        if (!saved || !Array.isArray(saved.tasks) || !Array.isArray(saved.completed)) return;
-        appData.tasks = saved.tasks;
-        appData.completed = saved.completed;
-        appData.reminders = Array.isArray(saved.reminders) ? saved.reminders : [];
-        hasStoredData = true;
+        const saved = JSON.parse(raw || "null");
+        if (!saved || !Array.isArray(saved.tasks) || !Array.isArray(saved.completed)) return null;
+        return saved;
+      } catch (_) { return null; }
+    }
+    function loadData() {
+      let local = parseStore(localStorage.getItem(DATA_KEY));
+      let native = null;
+      // Android ネイティブ側（ウィジェット共有ファイル）も読む。
+      // 片方が古い場合があるので savedAt が新しい方を採用する（古い方を採ると復活・消失が起きる）。
+      try {
+        if (window.TsumiStore) native = parseStore(window.TsumiStore.load());
       } catch (_) {}
+      let saved = local;
+      if (native && (!local || String(native.savedAt || "") > String(local.savedAt || ""))) saved = native;
+      if (!saved) return;
+      appData.tasks = saved.tasks;
+      appData.completed = saved.completed;
+      appData.reminders = Array.isArray(saved.reminders) ? saved.reminders : [];
+      hasStoredData = true;
+      // 採用した内容を両方へ書き戻して食い違いを解消する
+      if (saved === native) {
+        try { localStorage.setItem(DATA_KEY, JSON.stringify(saved)); } catch (_) {}
+      }
+    }
+    // ネイティブ保存（ウィジェット共有）は連打時に何度も走るとJSスレッドが詰まるので
+    // 少しまとめてから書き込む。画面を離れる時は確実にフラッシュする。
+    let nativeSaveTimer = null;
+    let pendingNativePayload = null;
+    function flushNativeSave() {
+      if (nativeSaveTimer) { clearTimeout(nativeSaveTimer); nativeSaveTimer = null; }
+      if (pendingNativePayload == null) return;
+      const payload = pendingNativePayload;
+      pendingNativePayload = null;
+      if (!window.TsumiStore) return;
+      try { window.TsumiStore.save(payload); } catch (_) {}
+    }
+    function scheduleNativeSave(payload) {
+      if (!window.TsumiStore) return;
+      pendingNativePayload = payload;
+      if (nativeSaveTimer) return;
+      nativeSaveTimer = setTimeout(() => { nativeSaveTimer = null; flushNativeSave(); }, 350);
     }
     function saveData() {
       const payload = JSON.stringify({
@@ -1091,9 +1112,7 @@
       });
       localStorage.setItem(DATA_KEY, payload);
       // Android ネイティブストアにも保存（ウィジェット用）
-      if (window.TsumiStore) {
-        try { window.TsumiStore.save(payload); } catch (_) {}
-      }
+      scheduleNativeSave(payload);
     }
     function downloadBackup() {
       const payload = JSON.stringify({
@@ -1211,6 +1230,7 @@
       if (recolor) {
         particles.forEach((letter, index) => { letter.color = season.colors[index % season.colors.length]; });
         renderHistory();
+        kickPile();
       }
       updateSeasonSettingLabels();
     }
@@ -1272,6 +1292,17 @@
         lively: { gravity: 1.18, air: .997, drag: .996 }
       }[pileModeSetting] || { gravity: 1, air: .995, drag: .992 };
     }
+    // 物理設定は毎フレーム1回だけ作る（粒子ごとにオブジェクトを作ると重い）
+    let pileCfg = pileModeConfig();
+    // 文字サイズが変わるまでフォント文字列を使い回す（毎フレームのfont再パースが重い）
+    let fontEpoch = 0;
+    // 動きがある間だけ描画ループを回す。静止したら止めてCPU/GPUを解放する。
+    let pileFrameQueued = false;
+    function kickPile() {
+      if (pileFrameQueued) return;
+      pileFrameQueued = true;
+      requestAnimationFrame(animate);
+    }
 
     function resize() {
       const previousFloor = height ? floorY() : null;
@@ -1299,7 +1330,7 @@
       }
       step() {
         this.life += 1; if (this.life < this.delay || this.settled) return;
-        const mode = pileModeConfig();
+        const mode = pileCfg;
         this.vy += .34 * mode.gravity; this.vx *= mode.drag; this.vy *= mode.air; this.x += this.vx; this.y += this.vy; this.angle += this.va;
         if (this.x < this.r + sidePadding()) { this.x = this.r + sidePadding(); this.vx *= -.18; }
         if (this.x > width - this.r - sidePadding()) { this.x = width - this.r - sidePadding(); this.vx *= -.18; }
@@ -1310,8 +1341,12 @@
       }
       draw() {
         if (this.life < this.delay) return;
+        if (this._fontEpoch !== fontEpoch) {
+          this._font = `800 ${this.r * LETTER_FONT_SCALE * letterSizeMultiplier()}px "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif`;
+          this._fontEpoch = fontEpoch;
+        }
         ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.angle);
-        ctx.font = `800 ${this.r * LETTER_FONT_SCALE * letterSizeMultiplier()}px "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif`;
+        ctx.font = this._font;
         ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 2.4;
         ctx.strokeStyle = "rgba(255,253,244,.72)"; ctx.fillStyle = this.color;
         ctx.strokeText(this.char, 0, 1); ctx.fillText(this.char, 0, 0); ctx.restore();
@@ -1327,7 +1362,7 @@
       floorY() { return this.bounds.height - 10; }
       step() {
         this.life += 1; if (this.life < this.delay || this.settled) return;
-        const mode = pileModeConfig();
+        const mode = pileCfg;
         this.vy += .46 * mode.gravity; this.vx *= Math.min(.997, mode.drag); this.vy *= mode.air; this.x += this.vx; this.y += this.vy; this.angle += this.va;
         if (this.x < this.r + 4) { this.x = this.r + 4; this.vx *= -.16; }
         if (this.x > this.bounds.width - this.r - 4) { this.x = this.bounds.width - this.r - 4; this.vx *= -.16; }
@@ -1338,30 +1373,49 @@
       }
       draw(context) {
         if (this.life < this.delay) return;
+        if (this._fontEpoch !== fontEpoch) {
+          this._font = `800 ${this.r * LETTER_FONT_SCALE * letterSizeMultiplier()}px "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif`;
+          this._fontEpoch = fontEpoch;
+        }
         context.save(); context.translate(this.x, this.y); context.rotate(this.angle);
-        context.font = `800 ${this.r * LETTER_FONT_SCALE * letterSizeMultiplier()}px "Avenir Next", "Arial Rounded MT Bold", "Noto Sans JP", sans-serif`;
+        context.font = this._font;
         context.textAlign = "center"; context.textBaseline = "middle"; context.lineWidth = 2.4;
         context.strokeStyle = "rgba(255,253,244,.72)"; context.fillStyle = this.color;
         context.strokeText(this.char, 0, 1); context.fillText(this.char, 0, 0); context.restore();
       }
     }
+    // 戻り値: まだ動いている粒子があるか（描画ループ継続の判断に使う）
     function solvePhysics() {
-      const live = particles.filter(p => p.life >= p.delay);
+      const live = [];
+      let moving = false;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (p.life < p.delay) { moving = true; continue; }
+        live.push(p);
+        if (!p.settled) moving = true;
+      }
+      if (!moving) return false;
       for (let pass = 0; pass < 3; pass++) {
         for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
-          const a = live[i], b = live[j], dx = b.x - a.x, dy = b.y - a.y, min = (a.r + b.r) * LETTER_COLLISION_FACTOR, distSq = dx * dx + dy * dy;
+          const a = live[i], b = live[j];
+          if (a.settled && b.settled) continue; // 静止同士は押し合う必要がない
+          const dx = b.x - a.x, dy = b.y - a.y, min = (a.r + b.r) * LETTER_COLLISION_FACTOR, distSq = dx * dx + dy * dy;
           if (distSq <= 0 || distSq > min * min) continue;
           const dist = Math.sqrt(distSq), overlap = (min - dist) / 2, nx = dx / dist, ny = dy / dist;
           a.x -= nx * overlap; a.y -= ny * overlap; b.x += nx * overlap; b.y += ny * overlap;
         }
       }
-      live.forEach(p => {
+      const ground = floorY();
+      for (let i = 0; i < live.length; i++) {
+        const p = live[i];
+        if (p.settled) continue;
         const speed = Math.abs(p.vx) + Math.abs(p.vy) + Math.abs(p.va * 10);
-        if (p.y > floorY() - p.r - 8 && speed < .56) {
+        if (p.y > ground - p.r - 8 && speed < .56) {
           p.settled = true; p.vx = 0; p.vy = 0; p.va = 0;
           p.angle = Math.max(-1.05, Math.min(1.05, p.angle));
         }
-      });
+      }
+      return moving;
     }
     function solveHistoryPhysics(live) {
       for (let pass = 0; pass < 3; pass++) {
@@ -1408,13 +1462,18 @@
     function nudgeTaskPile(event, strength = 3.2, radius = 56) {
       const point = taskPilePoint(event);
       burstLetters(particles, point.x, point.y, strength, radius);
+      kickPile();
     }
     function animate() {
+      pileFrameQueued = false;
+      // タスク画面以外・バックグラウンドでは描かない（常時rAFがAndroidの処理落ちの主因だった）
+      if (activeView !== "tasks" || document.hidden) return;
+      pileCfg = pileModeConfig();
       ctx.clearRect(0, 0, width, height);
-      if (activeView === "tasks") {
-        particles.forEach(p => p.step()); solvePhysics(); particles.forEach(p => p.draw());
-      }
-      requestAnimationFrame(animate);
+      for (let i = 0; i < particles.length; i++) particles[i].step();
+      const moving = solvePhysics();
+      for (let i = 0; i < particles.length; i++) particles[i].draw();
+      if (moving) kickPile(); // 動きが止まったらループを畳む
     }
     function rain(text) {
       const chars = Array.from(text.replace(/\s/g, ""));
@@ -1426,6 +1485,7 @@
         const safeX = Math.max(sidePadding() + 12, Math.min(width - sidePadding() - 12, x));
         particles.push(new Letter(char, safeX, startY - Math.random() * 60, color, i * 3 + Math.random() * 16));
       });
+      kickPile();
       return color;
     }
     function seedInitialPile() {
@@ -1448,6 +1508,7 @@
         letter.settled = true;
         particles.push(letter);
       });
+      kickPile();
     }
 
     function dateKey(date) {
@@ -1757,6 +1818,7 @@
       currentHistoryPile = { canvas: targetCanvas, context, bounds, letters: historyLetters, animating: true };
 
       function drawHistoryFrame() {
+        pileCfg = pileModeConfig();
         context.clearRect(0, 0, bounds.width, bounds.height);
         historyLetters.forEach(letter => letter.step());
         solveHistoryPhysics(historyLetters.filter(letter => letter.life >= letter.delay));
@@ -1903,6 +1965,7 @@
 
     function switchView(name) {
       activeView = name;
+      if (name === "tasks") kickPile(); // 戻ってきた時に積み文字を描き直す
       Object.entries(views).forEach(([key, view]) => view.classList.toggle("active", key === name));
       navButtons.forEach(button => button.classList.toggle("active", button.dataset.view === name));
       addButton.style.display = name === "tasks" ? "block" : "none";
@@ -2012,7 +2075,7 @@
 
         <div class="settings-section">${t("secAbout")}</div>
         <div class="setting-row" id="privacyRow"><div><strong>${t("privacyTitle")}</strong><span>${t("privacyDesc")}</span></div><div class="value-pill">${t("view")}</div></div>
-        <div class="setting-row"><div><strong>${t("versionTitle")}</strong><span>${t("versionDesc")}</span></div><div class="value-pill">1.1.0</div></div>
+        <div class="setting-row"><div><strong>${t("versionTitle")}</strong><span>${t("versionDesc")}</span></div><div class="value-pill">1.2.5</div></div>
       `;
       bindSeasonSettings();
       document.querySelectorAll(".switch").forEach(button => button.addEventListener("click", () => button.classList.toggle("on")));
@@ -2060,11 +2123,14 @@
       letterSizeSelect?.addEventListener("change", event => {
         letterSizeMode = event.target.value;
         localStorage.setItem("tsumiLetterSize", letterSizeMode);
+        fontEpoch += 1; // キャッシュしたフォント文字列を作り直させる
         renderHistory();
+        kickPile();
       });
       pileModeSelect?.addEventListener("change", event => {
         pileModeSetting = event.target.value;
         localStorage.setItem("tsumiPileMode", pileModeSetting);
+        pileCfg = pileModeConfig();
       });
       updateSeasonSettingLabels();
     }
@@ -2123,14 +2189,24 @@
         });
       }
     }
-    window.addEventListener("resize", resize);
+    // ソフトキーボードの開閉でresizeが連発するので間引く（毎回のキャンバス再確保が重い）
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { resizeTimer = null; resize(); kickPile(); }, 120);
+    });
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState !== "visible") return;
+      if (document.visibilityState !== "visible") {
+        flushNativeSave(); // 離脱時にウィジェット用データを確定させる
+        return;
+      }
       refreshTodayLabel();
       materializeReminders();
       renderTasks();
+      kickPile();
     });
-    applyStoreStyleCopy(); materializeReminders(); resize(); seedInitialPile(); renderTasks(); renderHistory(); animate();
+    window.addEventListener("pagehide", flushNativeSave);
+    applyStoreStyleCopy(); materializeReminders(); resize(); seedInitialPile(); renderTasks(); renderHistory(); kickPile();
   </script>
   <script src="desktop.js"></script>
 </body>
